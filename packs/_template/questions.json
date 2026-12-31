@@ -1,0 +1,31 @@
+[
+  {
+    "id": "k1q1",
+    "kp_id": "k1",
+    "type": "single",
+    "tier": 1,
+    "stem": "单选题题干写在这里",
+    "options": ["选项 A", "选项 B", "选项 C", "选项 D"],
+    "answer": 0,
+    "explanation": "答案解析写在这里（可选）"
+  },
+  {
+    "id": "k1q2",
+    "kp_id": "k1",
+    "type": "multi",
+    "tier": 2,
+    "stem": "多选题题干（选出所有正确项）",
+    "options": ["选项 A", "选项 B", "选项 C", "选项 D"],
+    "answer": [0, 2],
+    "explanation": "多选必须全部选对才算对；answer 是升序下标数组，至少两个"
+  },
+  {
+    "id": "k2q1",
+    "kp_id": "k2",
+    "type": "judge",
+    "tier": 1,
+    "stem": "判断题题干，判断这句话对不对",
+    "answer": 0,
+    "explanation": "judge 题可以不写 options，程序会自动补成 [\"正确\", \"错误\"]；answer 0=正确，1=错误"
+  }
+]

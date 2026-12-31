@@ -1,0 +1,108 @@
+{
+  "id": "demo-english",
+  "name": "示例 · 小学英语：一般现在时",
+  "subject": "英语",
+  "description": "开源示例学科包：6 个知识点、30 道题（单选 / 多选 / 判断），覆盖一般现在时的核心用法。仅用于演示。",
+  "version": "1.1",
+  "kps": [
+    {
+      "id": "e1",
+      "title": "be 动词的现在时",
+      "summary": "am / is / are 的搭配：I 用 am，单数用 is，复数用 are",
+      "prerequisites": [],
+      "mnemonic": "我 am，你 are，is 跟着他她它；复数全部都用 are。",
+      "points": [
+        "I → am：I am a student.",
+        "he / she / it / 单数名词 → is：She is my teacher.",
+        "you / we / they / 复数名词 → are：They are in the classroom.",
+        "一般疑问句把 am / is / are 提到句首：Are you ready?"
+      ],
+      "pitfalls": [
+        "主语是复数却用了 is：They is… ✗",
+        "把「— Are you ready?」答成「Yes, I do.」"
+      ]
+    },
+    {
+      "id": "e2",
+      "title": "动词第三人称单数",
+      "summary": "主语是 he / she / it 或单数名词时，动词加 -s / -es",
+      "prerequisites": ["e1"],
+      "mnemonic": "他她它，动词跟着加尾巴；s / es 别忘了，否定疑问还原它。",
+      "points": [
+        "一般情况加 -s：go → goes，like → likes",
+        "以 s / x / ch / sh / o 结尾加 -es：watch → watches，go → goes",
+        "辅音字母 + y 结尾，变 y 为 i 再加 -es：study → studies",
+        "主语是复数或 I / you，动词用原形：Tom and Lily study…"
+      ],
+      "pitfalls": [
+        "studys / studyes 写错",
+        "主语是 Tom and Lily 时误加 -s"
+      ]
+    },
+    {
+      "id": "e3",
+      "title": "一般现在时的否定句",
+      "summary": "don't / doesn't + 动词原形",
+      "prerequisites": ["e2"],
+      "mnemonic": "三单用 doesn't，其余用 don't；后面动词回原形。",
+      "points": [
+        "I / you / we / they / 复数 → don't + 动词原形",
+        "he / she / it / 单数 → doesn't + 动词原形",
+        "don't = do not，doesn't = does not"
+      ],
+      "pitfalls": [
+        "用了 doesn't 后动词还写三单：She doesn't likes… ✗",
+        "be 动词的否定用 am not / isn't / aren't，不混用 don't"
+      ]
+    },
+    {
+      "id": "e4",
+      "title": "一般现在时的一般疑问句",
+      "summary": "Do / Does 放句首，动词还原",
+      "prerequisites": ["e2"],
+      "mnemonic": "Do 问非三单，Does 问三单；问句开头大写，回答用 do / does。",
+      "points": [
+        "You / I / 复数主语 → Do …?",
+        "三单主语 → Does …? 后面动词还原：Does she play…?",
+        "肯定回答 Yes, I do. / Yes, he does.；否定 No, I don't. / No, she doesn't."
+      ],
+      "pitfalls": [
+        "Does 后面动词没有还原：Does she plays… ✗",
+        "回答时把 does 和 is 搞混"
+      ]
+    },
+    {
+      "id": "e5",
+      "title": "特殊疑问句",
+      "summary": "What / Where / When / How 等疑问词 + 一般疑问句语序",
+      "prerequisites": ["e2", "e4"],
+      "mnemonic": "问什么 What，问哪里 Where，问时间 When，问方式 How，问谁 Who。",
+      "points": [
+        "结构：疑问词 + 一般疑问句语序",
+        "What 问事物/职业，When 问时间，Where 问地点，How 问方式，Who 问人",
+        "三单问句同样用 does + 动词原形：Where does your mother work?"
+      ],
+      "pitfalls": [
+        "看到答语 At six thirty 还选 What",
+        "疑问词后面用 is 还是 does 分不清"
+      ]
+    },
+    {
+      "id": "e6",
+      "title": "频度副词与时间状语",
+      "summary": "always / usually / twice a week / on Monday 等的位置与介词",
+      "prerequisites": ["e1"],
+      "mnemonic": "频度副词放实义动词前、be 动词后；具体某天用 on。",
+      "points": [
+        "always / usually / often / sometimes / never 放在实义动词前、be 动词后",
+        "twice a week / once a week 表示频率，放在句末",
+        "具体某一天或某天的上下午用 on：on Monday morning；in the morning 用 in"
+      ],
+      "pitfalls": [
+        "She is usually… 写成 She usually is…",
+        "Monday morning 前面用 in 而不是 on",
+        "「两次」写成 two times（应为 twice）"
+      ]
+    }
+  ]
+}

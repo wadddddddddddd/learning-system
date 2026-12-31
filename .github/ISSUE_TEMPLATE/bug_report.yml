@@ -1,0 +1,46 @@
+name: Bug report / 问题反馈
+description: 报告一个 bug 或异常行为
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！请先确认没有重复的 issue，并且**不要粘贴真实学生姓名、成绩或任何口令**。
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 实际行为 + 期望行为
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开 ...
+        2. 点击 ...
+        3. 看到 ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 页面右下角或 `/api/health` 里的 version
+      placeholder: "0.3.0"
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 运行环境
+      placeholder: "Windows 11 / Python 3.13 / Chrome 130，或 Docker"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 终端日志或截图（可选）
+      description: 请先遮盖个人信息

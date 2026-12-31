@@ -1,0 +1,50 @@
+[
+  {"id": "m1q1", "kp_id": "m1", "type": "single", "stem": "一支笔 x 元，买 3 支要多少元？", "options": ["3 + x", "3x", "x ÷ 3", "3 - x"], "answer": 1, "explanation": "单价 × 数量，写作 3x。"},
+  {"id": "m1q2", "kp_id": "m1", "type": "single", "stem": "比 a 的 2 倍多 5 的数是（　）", "options": ["2a + 5", "2(a + 5)", "a² + 5", "5 - 2a"], "answer": 0, "explanation": "先取 2 倍得 2a，再多 5，即 2a + 5。"},
+  {"id": "m1q3", "kp_id": "m1", "type": "single", "stem": "一个长方形的长是 a，宽比长少 3，它的周长是（　）", "options": ["2a - 3", "4a - 6", "2a + 3", "4a + 6"], "answer": 1, "explanation": "宽是 a - 3，周长 = 2 × [a + (a - 3)] = 4a - 6。"},
+  {"id": "m1q4", "kp_id": "m1", "type": "single", "stem": "每本练习本 m 元，小明付了 20 元买 4 本，应找回多少元？", "options": ["20 - 4m", "4m - 20", "20 - m", "20 + 4m"], "answer": 0, "explanation": "4 本共 4m 元，找回 20 - 4m 元。"},
+
+  {"id": "m2q1", "kp_id": "m2", "type": "single", "stem": "化简 3x + 5x - 2x 的结果是（　）", "options": ["6x", "8x", "10x", "6x²"], "answer": 0, "explanation": "系数相加减：3 + 5 - 2 = 6，字母部分不变，得 6x。"},
+  {"id": "m2q2", "kp_id": "m2", "type": "single", "stem": "下列各组式子中，是同类项的是（　）", "options": ["2a 与 3a²", "3xy 与 -2xy", "4m 与 4n", "x² 与 y²"], "answer": 1, "explanation": "同类项要求字母相同、相同字母的指数也相同。3xy 与 -2xy 都只含 x、y 且指数都是 1。"},
+  {"id": "m2q3", "kp_id": "m2", "type": "single", "stem": "去括号：-(2a - 3b) = （　）", "options": ["-2a - 3b", "-2a + 3b", "2a + 3b", "2a - 3b"], "answer": 1, "explanation": "括号前是负号，去掉括号后各项都变号：-2a + 3b。"},
+  {"id": "m2q4", "kp_id": "m2", "type": "single", "stem": "化简 (5a - 2b) - (3a - 4b) 的结果是（　）", "options": ["2a + 2b", "2a - 6b", "8a - 6b", "2a - 2b"], "answer": 0, "explanation": "去括号得 5a - 2b - 3a + 4b = 2a + 2b。"},
+
+  {"id": "m3q1", "kp_id": "m3", "type": "single", "stem": "计算 a² · a³ 的结果是（　）", "options": ["a⁶", "a⁵", "a⁸", "2a⁵"], "answer": 1, "explanation": "同底数幂相乘，底数不变、指数相加：2 + 3 = 5，得 a⁵。"},
+  {"id": "m3q2", "kp_id": "m3", "type": "single", "stem": "计算 (x³)² 的结果是（　）", "options": ["x⁵", "x⁶", "x⁹", "2x³"], "answer": 1, "explanation": "幂的乘方，底数不变、指数相乘：3 × 2 = 6，得 x⁶。"},
+  {"id": "m3q3", "kp_id": "m3", "type": "single", "stem": "计算 (2a)³ 的结果是（　）", "options": ["2a³", "6a³", "8a³", "8a"], "answer": 2, "explanation": "积的乘方，每个因式分别乘方：2³ · a³ = 8a³。"},
+  {"id": "m3q4", "kp_id": "m3", "type": "single", "stem": "计算 a⁶ ÷ a² 的结果是（　）", "options": ["a³", "a⁴", "a⁸", "a¹²"], "answer": 1, "explanation": "同底数幂相除，指数相减：6 - 2 = 4，得 a⁴。"},
+
+  {"id": "m4q1", "kp_id": "m4", "type": "single", "stem": "计算 2x · 3x² 的结果是（　）", "options": ["6x³", "5x³", "6x²", "6x"], "answer": 0, "explanation": "系数相乘得 6，同底数幂相乘得 x³，所以是 6x³。"},
+  {"id": "m4q2", "kp_id": "m4", "type": "single", "stem": "计算 (x + 3)(x - 3) 的结果是（　）", "options": ["x² - 9", "x² + 9", "x² - 6x + 9", "x² - 3"], "answer": 0, "explanation": "平方差公式 (a + b)(a - b) = a² - b²，得 x² - 9。"},
+  {"id": "m4q3", "kp_id": "m4", "type": "single", "stem": "计算 (x + 2)² 的结果是（　）", "options": ["x² + 4", "x² + 2x + 4", "x² + 4x + 4", "x² + 4x + 2"], "answer": 2, "explanation": "完全平方公式 (a + b)² = a² + 2ab + b²，得 x² + 4x + 4。"},
+  {"id": "m4q4", "kp_id": "m4", "type": "single", "stem": "计算 (2a - 1)(a + 3) 的结果是（　）", "options": ["2a² + 5a - 3", "2a² + 7a - 3", "2a² + 5a + 3", "2a² + 6a - 1"], "answer": 0, "explanation": "展开：2a² + 6a - a - 3 = 2a² + 5a - 3。"},
+
+  {"id": "m5q1", "kp_id": "m5", "type": "single", "stem": "把 x² - 4 分解因式，结果是（　）", "options": ["(x - 2)(x + 2)", "(x - 4)(x + 1)", "(x - 2)²", "x(x - 4)"], "answer": 0, "explanation": "x² - 4 = x² - 2²，用平方差公式得 (x - 2)(x + 2)。"},
+  {"id": "m5q2", "kp_id": "m5", "type": "single", "stem": "把 3ab + 6a 分解因式，结果是（　）", "options": ["3a(b + 2)", "3ab(1 + 6a)", "3(b + 2a)", "a(3b + 6)"], "answer": 0, "explanation": "公因式是 3a，提出来得 3a(b + 2)。"},
+  {"id": "m5q3", "kp_id": "m5", "type": "single", "stem": "把 x² - 2x + 1 分解因式，结果是（　）", "options": ["(x - 1)²", "(x + 1)²", "(x - 1)(x + 1)", "(x - 2)x + 1"], "answer": 0, "explanation": "逆用完全平方公式：x² - 2x + 1 = (x - 1)²。"},
+  {"id": "m5q4", "kp_id": "m5", "type": "single", "stem": "把 2x² - 8 分解因式，结果是（　）", "options": ["2(x² - 4)", "2(x - 2)(x + 2)", "(2x - 4)(x + 2)", "(x - 2)(x + 4)"], "answer": 1, "explanation": "先提公因式 2 得 2(x² - 4)，再用平方差公式得 2(x - 2)(x + 2)。"},
+
+  {"id": "m6q1", "kp_id": "m6", "type": "single", "stem": "解方程 2x + 5 = 13，得 x = （　）", "options": ["3", "4", "5", "9"], "answer": 1, "explanation": "移项得 2x = 8，两边除以 2 得 x = 4。"},
+  {"id": "m6q2", "kp_id": "m6", "type": "single", "stem": "解方程 3(x - 1) = 9，得 x = （　）", "options": ["2", "3", "4", "6"], "answer": 2, "explanation": "去括号得 3x - 3 = 9，移项得 3x = 12，所以 x = 4。"},
+  {"id": "m6q3", "kp_id": "m6", "type": "single", "stem": "若 x = 2 是方程 ax - 4 = 0 的解，则 a = （　）", "options": ["1", "2", "4", "8"], "answer": 1, "explanation": "把 x = 2 代入得 2a - 4 = 0，解得 a = 2。"},
+  {"id": "m6q4", "kp_id": "m6", "type": "single", "stem": "由 5x - 3 = 2x + 6 得到 5x - 2x = 6 + 3，这一步的依据是（　）", "options": ["等式性质 1（两边同加或同减）", "等式性质 2（两边同乘或同除）", "合并同类项", "乘法分配律"], "answer": 0, "explanation": "移项的本质是等式两边同时加上（或减去）同一个数，用的是等式性质 1。"},
+
+  {"id": "m7q1", "kp_id": "m7", "type": "single", "stem": "方程组 x + y = 5，x - y = 1 的解是（　）", "options": ["x = 3，y = 2", "x = 2，y = 3", "x = 4，y = 1", "x = 1，y = 4"], "answer": 0, "explanation": "两式相加得 2x = 6，x = 3；代回得 y = 2。"},
+  {"id": "m7q2", "kp_id": "m7", "type": "single", "stem": "方程组 2x + y = 7，y = x + 1 的解是（　）", "options": ["x = 1，y = 2", "x = 2，y = 3", "x = 3，y = 2", "x = 2，y = 1"], "answer": 1, "explanation": "代入得 2x + x + 1 = 7，3x = 6，x = 2，所以 y = 3。"},
+  {"id": "m7q3", "kp_id": "m7", "type": "single", "stem": "用加减消元法解方程组 x + 2y = 8，3x - 2y = 0，两式相加得到（　）", "options": ["4x = 8", "2x = 8", "4x = 0", "2x + 4y = 8"], "answer": 0, "explanation": "两式相加，2y 与 -2y 抵消，x + 3x = 4x，8 + 0 = 8，得 4x = 8。"},
+  {"id": "m7q4", "kp_id": "m7", "type": "single", "stem": "若 x = 1，y = 2 是方程 ax + y = 5 的解，则 a = （　）", "options": ["2", "3", "4", "5"], "answer": 1, "explanation": "代入得 a + 2 = 5，所以 a = 3。"},
+
+  {"id": "m8q1", "kp_id": "m8", "type": "single", "stem": "方程 x² - 5x + 6 = 0 的解是（　）", "options": ["x = 2 或 x = 3", "x = 1 或 x = 6", "x = -2 或 x = -3", "x = 2 或 x = -3"], "answer": 0, "explanation": "因式分解得 (x - 2)(x - 3) = 0，所以 x = 2 或 x = 3。"},
+  {"id": "m8q2", "kp_id": "m8", "type": "single", "stem": "方程 x² = 9 的解是（　）", "options": ["x = 3", "x = -3", "x = ±3", "x = 81"], "answer": 2, "explanation": "直接开平方：x = ±√9 = ±3。"},
+  {"id": "m8q3", "kp_id": "m8", "type": "single", "stem": "方程 (x - 1)² = 4 的解是（　）", "options": ["x = 3", "x = -1", "x = 3 或 x = -1", "x = 1 或 x = 4"], "answer": 2, "explanation": "x - 1 = ±2，所以 x = 3 或 x = -1。"},
+  {"id": "m8q4", "kp_id": "m8", "type": "single", "stem": "方程 x² - 2x + 1 = 0 的根的情况是（　）", "options": ["有两个不相等的实数根", "有两个相等的实数根", "没有实数根", "只有一个解"], "answer": 1, "explanation": "判别式 Δ = (-2)² - 4×1×1 = 0，所以有两个相等的实数根。"},
+
+  {"id": "m1q5", "kp_id": "m1", "type": "multi", "tier": 2, "stem": "下列代数式书写规范的有哪些？（多选）", "options": ["3x", "x3", "2(a + b)", "a ÷ b"], "answer": [0, 2], "explanation": "数字要写在字母前面，所以 3x、2(a+b) 规范；x3 不规范，a ÷ b 一般写成分数形式 a/b。"},
+  {"id": "m2q5", "kp_id": "m2", "type": "judge", "tier": 2, "stem": "判断：2a 与 3a² 是同类项。", "options": ["正确", "错误"], "answer": 1, "explanation": "同类项要求相同字母的指数也相同，a 与 a² 指数不同，不是同类项。"},
+  {"id": "m3q5", "kp_id": "m3", "type": "multi", "tier": 2, "stem": "下列计算正确的有哪些？（多选）", "options": ["a² · a³ = a⁵", "(x³)² = x⁶", "(2a)³ = 6a³", "a⁶ ÷ a² = a⁴"], "answer": [0, 1, 3], "explanation": "(2a)³ = 2³ · a³ = 8a³，不是 6a³；其余三项正确。"},
+  {"id": "m4q5", "kp_id": "m4", "type": "judge", "tier": 2, "stem": "判断：(x + 2)² = x² + 4。", "options": ["正确", "错误"], "answer": 1, "explanation": "(x + 2)² = x² + 4x + 4，中间还有 2ab 项，不能漏。"},
+  {"id": "m5q5", "kp_id": "m5", "type": "multi", "tier": 2, "stem": "下列因式分解正确的有哪些？（多选）", "options": ["x² - 4 = (x - 2)(x + 2)", "2x² - 8 = 2(x - 2)(x + 2)", "x² - 2x + 1 = (x - 1)²", "3ab + 6a = 3a(b + 6)"], "answer": [0, 1, 2], "explanation": "3ab + 6a = 3a(b + 2)，括号里应是 b + 2 而不是 b + 6；其余三项分解正确。"},
+  {"id": "m6q5", "kp_id": "m6", "type": "judge", "tier": 2, "stem": "判断：解方程 2x + 5 = 13 时，移项得 2x = 13 + 5。", "options": ["正确", "错误"], "answer": 1, "explanation": "移项要变号：5 移到右边变成 -5，得 2x = 13 - 5 = 8，x = 4。"},
+  {"id": "m7q5", "kp_id": "m7", "type": "multi", "tier": 2, "stem": "解方程组时，下列说法正确的有哪些？（多选）", "options": ["代入消元法可以把二元化为一元", "加减消元法在系数相同时可以把两式相减", "解出 x 就结束了，不用求 y", "解完后可以代回原方程检验"], "answer": [0, 1, 3], "explanation": "方程组要同时求出 x 和 y 两个未知数，只解出一个不算完成；其余三项正确。"},
+  {"id": "m8q5", "kp_id": "m8", "type": "judge", "stem": "判断：方程 x² = 9 的解是 x = 3。", "options": ["正确", "错误"], "answer": 1, "explanation": "直接开平方得 x = ±3，正负两个根都要写，只写 x = 3 漏了 x = -3。"}
+]

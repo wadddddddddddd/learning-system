@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "growth-engine"
+version = "0.3.0"
+description = "本地优先的学习与教学引擎：学习者和教学者共用一套知识库与掌握度规则"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Growth Engine contributors" }]
+keywords = ["education", "learning", "spaced-repetition", "sqlite", "local-first"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Web Environment",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Education",
+]
+dependencies = []
+
+[project.scripts]
+growth-engine = "server:main"
+
+[tool.setuptools]
+py-modules = ["server"]
+packages = ["engine"]

@@ -1,0 +1,38 @@
+[
+  {"id": "e1q1", "kp_id": "e1", "type": "single", "stem": "I ___ a student.", "options": ["am", "is", "are", "be"], "answer": 0, "explanation": "主语 I 后面用 am。"},
+  {"id": "e1q2", "kp_id": "e1", "type": "single", "stem": "She ___ my English teacher.", "options": ["am", "is", "are", "be"], "answer": 1, "explanation": "主语 She 是第三人称单数，用 is。"},
+  {"id": "e1q3", "kp_id": "e1", "type": "single", "stem": "They ___ in the classroom.", "options": ["am", "is", "are", "be"], "answer": 2, "explanation": "主语 They 是复数，用 are。"},
+  {"id": "e1q4", "kp_id": "e1", "type": "single", "stem": "— ___ you ready?  — Yes, I am.", "options": ["Am", "Is", "Are", "Do"], "answer": 2, "explanation": "主语 you 搭配 are，疑问句把 Are 提到句首。"},
+
+  {"id": "e2q1", "kp_id": "e2", "type": "single", "stem": "He ___ to school by bus every day.", "options": ["go", "goes", "going", "went"], "answer": 1, "explanation": "主语 He 是第三人称单数，一般现在时动词用 goes。"},
+  {"id": "e2q2", "kp_id": "e2", "type": "single", "stem": "My mother ___ breakfast for us every morning.", "options": ["cook", "cooks", "cooking", "is cook"], "answer": 1, "explanation": "My mother 是第三人称单数，动词加 -s：cooks。"},
+  {"id": "e2q3", "kp_id": "e2", "type": "single", "stem": "Tom and Lily ___ English every day.", "options": ["study", "studies", "studying", "studys"], "answer": 0, "explanation": "主语是两个人，复数主语后面用动词原形 study。"},
+  {"id": "e2q4", "kp_id": "e2", "type": "single", "stem": "The cat ___ fish.", "options": ["like", "likes", "liking", "to like"], "answer": 1, "explanation": "The cat 是第三人称单数，动词用 likes。"},
+
+  {"id": "e3q1", "kp_id": "e3", "type": "single", "stem": "I ___ like apples.", "options": ["don't", "doesn't", "am not", "not"], "answer": 0, "explanation": "主语 I，否定用 don't + 动词原形。"},
+  {"id": "e3q2", "kp_id": "e3", "type": "single", "stem": "She ___ watch TV on school days.", "options": ["don't", "doesn't", "isn't", "not"], "answer": 1, "explanation": "主语 She 是第三人称单数，否定用 doesn't + 动词原形。"},
+  {"id": "e3q3", "kp_id": "e3", "type": "single", "stem": "They ___ have music class today.", "options": ["doesn't", "isn't", "don't", "not"], "answer": 2, "explanation": "主语 They 是复数，否定用 don't。"},
+  {"id": "e3q4", "kp_id": "e3", "type": "single", "stem": "My father ___ go to work on Sunday.", "options": ["don't", "doesn't", "not", "isn't"], "answer": 1, "explanation": "My father 是第三人称单数，否定用 doesn't + 动词原形 go。"},
+
+  {"id": "e4q1", "kp_id": "e4", "type": "single", "stem": "— ___ you like pears?  — Yes, I do.", "options": ["Do", "Does", "Are", "Is"], "answer": 0, "explanation": "主语 you，一般疑问句用 Do 开头。"},
+  {"id": "e4q2", "kp_id": "e4", "type": "single", "stem": "— ___ she play the piano?  — No, she doesn't.", "options": ["Do", "Does", "Is", "Are"], "answer": 1, "explanation": "主语 she 是第三人称单数，一般疑问句用 Does 开头，后面的动词用原形。"},
+  {"id": "e4q3", "kp_id": "e4", "type": "single", "stem": "— Do they live in Beijing?  — No, they ___.", "options": ["don't", "doesn't", "aren't", "do"], "answer": 0, "explanation": "Do 开头的问句，否定简略回答用 don't。"},
+  {"id": "e4q4", "kp_id": "e4", "type": "single", "stem": "— Does Tom have a bike?  — Yes, he ___.", "options": ["does", "do", "is", "has"], "answer": 0, "explanation": "Does 开头的问句，肯定简略回答用 Yes, he does."},
+
+  {"id": "e5q1", "kp_id": "e5", "type": "single", "stem": "— ___ do you get up?  — At six thirty.", "options": ["What", "When", "Where", "Who"], "answer": 1, "explanation": "答语是时间 At six thirty，问时间用 When。"},
+  {"id": "e5q2", "kp_id": "e5", "type": "single", "stem": "— ___ does your mother work?  — In a hospital.", "options": ["What", "When", "Where", "Who"], "answer": 2, "explanation": "答语是地点 In a hospital，问地点用 Where。"},
+  {"id": "e5q3", "kp_id": "e5", "type": "single", "stem": "— ___ is your favourite subject?  — English.", "options": ["What", "When", "Where", "How"], "answer": 0, "explanation": "答语是学科 English，问「什么」用 What。"},
+  {"id": "e5q4", "kp_id": "e5", "type": "single", "stem": "— ___ does Amy go to school?  — By bike.", "options": ["What", "How", "When", "Where"], "answer": 1, "explanation": "答语 By bike 说的是交通方式，问方式用 How。"},
+
+  {"id": "e6q1", "kp_id": "e6", "type": "single", "stem": "I ___ get up at 6:30.", "options": ["always", "am always", "always am", "do always"], "answer": 0, "explanation": "频度副词 always 放在实义动词 get 前面。"},
+  {"id": "e6q2", "kp_id": "e6", "type": "single", "stem": "She ___ goes to bed at nine.", "options": ["usual", "usually", "usualy", "is usually"], "answer": 1, "explanation": "修饰动词 goes 要用副词 usually，放在动词前面。"},
+  {"id": "e6q3", "kp_id": "e6", "type": "single", "stem": "「一周两次」用英语怎么说？", "options": ["two time a week", "twice a week", "two weeks", "second a week"], "answer": 1, "explanation": "「两次」用 twice，「一周两次」是 twice a week。"},
+  {"id": "e6q4", "kp_id": "e6", "type": "single", "tier": 2, "stem": "We have English class ___ Monday morning.", "options": ["in", "on", "at", "to"], "answer": 1, "explanation": "具体的某一天（或某天的上午/下午）前用介词 on。"},
+
+  {"id": "e1q5", "kp_id": "e1", "type": "multi", "tier": 2, "stem": "下面哪些句子是正确的？（多选）", "options": ["I am a student.", "She is my teacher.", "They is in the classroom.", "You are my friend."], "answer": [0, 1, 3], "explanation": "They 是复数，应该用 are：They are in the classroom. 其余三句搭配正确。"},
+  {"id": "e2q5", "kp_id": "e2", "type": "judge", "tier": 2, "stem": "判断：Tom and Lily goes to school by bus every day.", "options": ["正确", "错误"], "answer": 1, "explanation": "主语 Tom and Lily 是两个人（复数），动词用原形 go，不加 -es。"},
+  {"id": "e3q5", "kp_id": "e3", "type": "multi", "tier": 2, "stem": "下面哪些否定句是正确的？（多选）", "options": ["I don't like apples.", "She doesn't watches TV.", "They don't have music class today.", "My father doesn't go to work on Sunday."], "answer": [0, 2, 3], "explanation": "doesn't 后面动词要还原，She doesn't watch TV. 才对；其余三句正确。"},
+  {"id": "e4q5", "kp_id": "e4", "type": "judge", "tier": 2, "stem": "判断：— Does she plays the piano? — No, she doesn't.", "options": ["正确", "错误"], "answer": 1, "explanation": "Does 开头后面动词要还原：Does she play the piano?"},
+  {"id": "e5q5", "kp_id": "e5", "type": "multi", "tier": 2, "stem": "下面哪组「问句—答语」搭配正确？（多选）", "options": ["— When do you get up? — At six thirty.", "— Where does your mother work? — In a hospital.", "— What does Amy go to school? — By bike.", "— How does Amy go to school? — By bike."], "answer": [0, 1, 3], "explanation": "问交通方式用 How，不用 What；其余三组正确。"},
+  {"id": "e6q5", "kp_id": "e6", "type": "judge", "tier": 2, "stem": "判断：She usually goes to bed at nine.", "options": ["正确", "错误"], "answer": 0, "explanation": "频度副词 usually 放在实义动词 goes 前面，句子正确。"}
+]

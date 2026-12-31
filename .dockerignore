@@ -1,0 +1,17 @@
+.git
+.github
+data
+*.db
+*.sqlite
+__pycache__
+*.py[cod]
+*.log
+*.bak*
+.venv
+venv
+.idea
+.vscode
+.DS_Store
+Thumbs.db
+docs/screenshots
+tests
