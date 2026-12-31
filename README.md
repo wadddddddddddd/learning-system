@@ -1,10 +1,10 @@
-# 成长引擎 Growth Engine
+# 学习系统 Learning System
 
-**一个本地优先的学习与教学引擎：学习者和教学者共用一套知识库、一套掌握度规则。**
+**一个本地优先的学习系统：学习者和教学者共用一套知识库、一套掌握度规则。**
 
 同一份学科包，切到「学习」视角看到的是“我这个知识点掌握到哪了、下一步练什么”；切到「教学」视角看到的是“全班在这个知识点上的分布、谁薄弱、一键组卷”。本机使用免登录、无云端依赖、不需要联网、零第三方依赖，`python server.py` 就能跑。
 
-> 当前版本 **v0.3.0**（2026-12-31）：在 v0.2 的功能闭环之上，补齐了开源部署所需的工程化能力——访问口令门禁、CSRF / Origin 校验、安全响应头、SQLite schema 自动迁移与 WAL、`--no-seed` 空库启动、JSON 备份恢复、`pip` 打包入口、Docker 非 root 镜像与健康检查、Python 3.10–3.13 CI、Issue/PR 模板与部署文档。**v0.2 的界面、数据格式和学科包完全兼容。**
+> 当前版本 **v0.3.1**（2026-12-31）：项目正式定名「学习系统 / Learning System」，GitHub 仓库改为 `learning-system`。v0.3.0 带来的访问口令门禁、CSRF / Origin 校验、安全响应头、SQLite schema 自动迁移与 WAL、`--no-seed` 空库启动、JSON 备份恢复、Docker 非 root 镜像与健康检查、Python 3.10–3.13 CI 全部保留；命令名与 `LEARNING_SYSTEM_*` 环境变量已切换，旧命令 `growth-engine` 与旧环境变量 `GROWTH_ENGINE_*` 仍然兼容，JSON 备份格式与 v0.2 数据完全兼容。
 
 ---
 
@@ -38,11 +38,11 @@ Windows 可直接双击 `启动.bat`；Linux / macOS 用 `./start.sh`。
 
 ```bash
 # Linux / macOS
-export GROWTH_ENGINE_PASSWORD='换成你自己的至少8位口令'
+export LEARNING_SYSTEM_PASSWORD='换成你自己的至少8位口令'
 python server.py --host 0.0.0.0 --port 8787
 
 # Windows PowerShell
-$env:GROWTH_ENGINE_PASSWORD='换成你自己的至少8位口令'
+$env:LEARNING_SYSTEM_PASSWORD='换成你自己的至少8位口令'
 python server.py --host 0.0.0.0 --port 8787
 ```
 
@@ -56,7 +56,7 @@ python server.py --host 0.0.0.0 --port 8787
 
 ```bash
 pip install .
-growth-engine          # 等价于 python server.py，数据默认放用户数据目录
+learning-system          # 等价于 python server.py，数据默认放用户数据目录
 ```
 
 ### Docker
@@ -64,15 +64,15 @@ growth-engine          # 等价于 python server.py，数据默认放用户数�
 镜像以非 root 用户运行，数据卷 `/data`，内置 `HEALTHCHECK` 探活 `/api/health`：
 
 ```bash
-docker build -t growth-engine .
-docker run -d --name growth-engine \
+docker build -t learning-system .
+docker run -d --name learning-system \
   -p 127.0.0.1:8787:8787 \
-  -e GROWTH_ENGINE_PASSWORD='换成你自己的至少8位口令' \
-  -v growth-engine-data:/data \
-  growth-engine
+  -e LEARNING_SYSTEM_PASSWORD='换成你自己的至少8位口令' \
+  -v learning-system-data:/data \
+  learning-system
 ```
 
-不加 `-e GROWTH_ENGINE_PASSWORD=...` 容器会启动失败并给出提示——这是有意设置的安全闸门。完整部署、备份恢复与 systemd 示例见 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)。
+不加 `-e LEARNING_SYSTEM_PASSWORD=...` 容器会启动失败并给出提示——这是有意设置的安全闸门。完整部署、备份恢复与 systemd 示例见 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)。
 
 ---
 
@@ -81,7 +81,7 @@ docker run -d --name growth-engine \
 | 能力 | 说明 |
 | --- | --- |
 | **默认只绑本机** | `127.0.0.1:8787`，默认免登录 |
-| **访问口令门禁** | 非本机绑定必须设 `GROWTH_ENGINE_PASSWORD`（≥8 位）；登录失败 10 次限流 5 分钟；会话 24h 过期 |
+| **访问口令门禁** | 非本机绑定必须设 `LEARNING_SYSTEM_PASSWORD`（≥8 位）；登录失败 10 次限流 5 分钟；会话 24h 过期 |
 | **CSRF / Origin** | 所有 POST 校验 `ge_csrf` Cookie + `X-CSRF-Token` 一致，且 `Origin`/`Referer` 与 `Host` 一致 |
 | **请求安全** | 请求体上限 4 MB（413）、拒绝分块请求体、静态路径穿越防护、统一安全头（CSP / X-Frame-Options / nosniff / Referrer-Policy / Permissions-Policy）、500 不泄堆栈 |
 | **健康检查** | `GET /api/health` 公开、不含隐私数据，返回版本与 schema 版本 |
@@ -159,10 +159,10 @@ docker run -d --name growth-engine \
 ## 目录结构
 
 ```text
-成长引擎通用版/
+学习系统/
 ├── server.py              # 入口：标准库 HTTP 服务 + 鉴权/CSRF/安全头 + JSON API + 静态文件
 ├── engine/
-│   ├── paths.py           # 路径约定（环境变量可覆盖，安装后回退 share/growth-engine 与用户数据目录）
+│   ├── paths.py           # 路径约定（环境变量可覆盖，安装后回退 share/learning-system 与用户数据目录）
 │   ├── packs.py           # 学科包加载与校验（single / multi / judge）
 │   ├── mastery.py         # 掌握度规则（纯函数，两个视角共用）
 │   ├── growth.py          # 等级与经验规则（Lv.0–Lv.9）

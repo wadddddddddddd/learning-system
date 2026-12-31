@@ -597,7 +597,7 @@ def import_learner(payload: dict, mode: str = "replace") -> dict:
     if not isinstance(payload, dict):
         raise ServiceError("备份内容必须是一个 JSON 对象")
     if payload.get("format") != BACKUP_FORMAT:
-        raise ServiceError("不是成长引擎导出的备份文件（format 不匹配）")
+        raise ServiceError("不是学习系统导出的备份文件（format 不匹配）")
     if payload.get("version") != BACKUP_VERSION:
         raise ServiceError(f"不支持的备份版本：{payload.get('version')!r}")
     if mode not in ("replace", "merge"):

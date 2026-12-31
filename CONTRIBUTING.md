@@ -1,6 +1,6 @@
 # 贡献指南
 
-感谢愿意改进成长引擎！这个项目坚持**零第三方依赖、本地优先、单文件数据**，提交 PR 前请先读一下下面的约定。
+感谢愿意改进学习系统！这个项目坚持**零第三方依赖、本地优先、单文件数据**，提交 PR 前请先读一下下面的约定。
 
 ## 开发环境
 
@@ -8,8 +8,8 @@
 - 不需要 `pip install` 任何运行依赖
 
 ```bash
-git clone https://github.com/wadddddddddddd/growth-engine.git growth-engine
-cd growth-engine
+git clone https://github.com/wadddddddddddd/learning-system.git learning-system
+cd learning-system
 python server.py                # http://127.0.0.1:8787，本机免登录
 python -m unittest discover -s tests -v
 ```

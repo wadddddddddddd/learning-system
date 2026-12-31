@@ -33,13 +33,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build image
-        run: docker build -t growth-engine:ci .
+        run: docker build -t learning-system:ci .
       - name: Run container
         run: |
-          docker run -d --name growth-engine-ci \
+          docker run -d --name learning-system-ci \
             -p 8787:8787 \
-            -e GROWTH_ENGINE_PASSWORD=ci-test-password \
-            growth-engine:ci
+            -e LEARNING_SYSTEM_PASSWORD=ci-test-password \
+            learning-system:ci
       - name: Smoke test
         run: |
           for i in $(seq 1 30); do
@@ -58,7 +58,7 @@ jobs:
           test "$code" = "200"
       - name: Dump logs on failure
         if: failure()
-        run: docker logs growth-engine-ci || true
+        run: docker logs learning-system-ci || true
       - name: Stop container
         if: always()
-        run: docker rm -f growth-engine-ci || true
+        run: docker rm -f learning-system-ci || true

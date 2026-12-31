@@ -145,7 +145,7 @@ curl -X POST http://127.0.0.1:8787/api/packs/reload
 - **版权**：只放自己编写或有权分发的题目；第三方题库、真题不要随包公开。
 ---
 
-## 学习数据备份 JSON（Growth Engine Backup v1）
+## 学习数据备份 JSON（Learning System Backup v1）
 
 `GET /api/learner/export?pack_id=...` 导出的备份格式（前端「学习数据 → 导出 JSON」同源），可被 `POST /api/learner/import`（前端「导入 JSON」）完整恢复：
 

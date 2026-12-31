@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 成长引擎端到端冒烟（Chrome DevTools Protocol，零 npm 依赖，Node 22+）。
+ * 学习系统端到端冒烟（Chrome DevTools Protocol，零 npm 依赖，Node 22+）。
  *
  * 用法：
  *   先启动一个测试实例：python server.py --port 8790 --data-dir /tmp/ge-demo

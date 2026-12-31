@@ -1,3 +1,3 @@
-"""成长引擎 · 通用版（Growth Engine）"""
+"""学习系统（Learning System）"""
 
-__version__ = "0.3.0"
+__version__ = "0.3.1"

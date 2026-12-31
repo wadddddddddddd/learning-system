@@ -2,6 +2,22 @@
 
 本项目的所有重要改动都会记录在这里。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [0.3.1] - 2026-12-31
+
+项目正式定名为「学习系统 / Learning System」，GitHub 仓库改为 `learning-system`。
+
+### Changed
+
+- 界面、README、部署文档与命令行输出统一改为「学习系统 / Learning System」。
+- Python 包名改为 `learning-system`，新增 `learning-system` 命令与环境变量 `LEARNING_SYSTEM_*`。
+- 用户数据目录改为 `LearningSystem`（源码目录直接运行时仍使用项目内 `data/`）。
+
+### Compatibility
+
+- 保留 `growth-engine` 命令别名，以及 `GROWTH_ENGINE_*` 环境变量旧名，v0.3.0 的部署脚本无需修改即可启动。
+- JSON 备份的 `format` 字段仍为 `growth-engine-backup`，旧备份可直接导入。
+- 数据格式、学科包和界面功能与 v0.3.0 完全兼容。
+
 ## [0.3.0] - 2026-12-31
 
 首个「可开源部署」版本：功能与 v0.2 保持兼容，重点补齐安全、数据层、打包与仓库工程化。
@@ -34,5 +50,6 @@
 
 - 首个可用版本：本地优先的学习与教学引擎，学科包加载与校验、掌握度规则（最近 5 次加权、衰减 0.8、21 天待复习）、练习 / 组卷 / 学情总览、SQLite 单文件存储。
 
-[Unreleased]: https://github.com/wadddddddddddd/growth-engine/compare/v0.3.0...HEAD
-[0.3.0]: https://github.com/wadddddddddddd/growth-engine/releases/tag/v0.3.0
+[Unreleased]: https://github.com/wadddddddddddd/learning-system/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/wadddddddddddd/learning-system/releases/tag/v0.3.1
+[0.3.0]: https://github.com/wadddddddddddd/learning-system/releases/tag/v0.3.0

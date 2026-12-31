@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""成长引擎 Growth Engine —— 本地优先的学习与教学引擎（零第三方依赖）。
+"""学习系统 Learning System —— 本地优先的学习与教学引擎（零第三方依赖）。
 
 启动：
     python server.py                      # http://127.0.0.1:8787（本机免登录）
     python server.py --port 9000
     python server.py --no-seed            # 空库启动，不写演示数据
-    GROWTH_ENGINE_PASSWORD=你的口令 python server.py --host 0.0.0.0   # 局域网访问（必须设口令）
+    LEARNING_SYSTEM_PASSWORD=你的口令 python server.py --host 0.0.0.0   # 局域网访问（必须设口令）
 """
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ if str(BASE_DIR) not in sys.path:
 
 from engine import __version__, db, paths, seed, service  # noqa: E402
 
-MAX_BODY = int(os.environ.get("GROWTH_ENGINE_MAX_BODY", "4000000"))
+MAX_BODY = int(paths.env("MAX_BODY", "4000000"))
 SESSION_TTL = 24 * 3600
 SESSION_COOKIE = "ge_session"
 CSRF_COOKIE = "ge_csrf"
@@ -84,7 +84,7 @@ class GrowthServer(ThreadingHTTPServer):
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "GrowthEngine"
+    server_version = "LearningSystem"
     sys_version = ""
     protocol_version = "HTTP/1.1"
 
@@ -399,20 +399,20 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="成长引擎 Growth Engine")
-    parser.add_argument("--host", default=os.environ.get("GROWTH_ENGINE_HOST", "127.0.0.1"),
+    parser = argparse.ArgumentParser(description="学习系统 Learning System")
+    parser.add_argument("--host", default=paths.env("HOST", "127.0.0.1"),
                         help="监听地址，默认只绑本机 127.0.0.1")
-    parser.add_argument("--port", type=int, default=int(os.environ.get("GROWTH_ENGINE_PORT", "8787")),
+    parser.add_argument("--port", type=int, default=int(paths.env("PORT", "8787")),
                         help="端口，默认 8787")
     parser.add_argument("--password", default="",
-                        help="访问口令（建议改用环境变量 GROWTH_ENGINE_PASSWORD）；绑定非本机地址时必填")
+                        help="访问口令（建议改用环境变量 LEARNING_SYSTEM_PASSWORD）；绑定非本机地址时必填")
     parser.add_argument("--allow-anonymous", action="store_true",
                         help="显式允许无口令绑定到非本机地址（仅限完全可信的内网）")
     parser.add_argument("--no-seed", action="store_true",
                         help="空库启动，不写演示班级和示例练习记录")
     parser.add_argument("--data-dir", default="", help="覆盖数据目录（默认 项目/data 或系统用户数据目录）")
     parser.add_argument("--db", default="", help="直接指定 SQLite 数据库文件路径")
-    parser.add_argument("--version", action="version", version="Growth Engine " + __version__)
+    parser.add_argument("--version", action="version", version="Learning System " + __version__)
     args = parser.parse_args(argv)
 
     if args.data_dir:
@@ -422,13 +422,13 @@ def main(argv: list[str] | None = None) -> int:
         paths.DB_PATH = Path(args.db).resolve()
         paths.DATA_DIR = paths.DB_PATH.parent
 
-    password = (args.password or os.environ.get("GROWTH_ENGINE_PASSWORD") or "").strip()
+    password = (args.password or paths.env("PASSWORD") or "").strip()
     loopback = is_loopback_host(args.host)
     if not loopback:
         if not password and not args.allow_anonymous:
             print(
                 "错误：绑定到非本机地址（--host %s）必须设置访问口令。\n"
-                "  推荐：GROWTH_ENGINE_PASSWORD=至少8位的口令 python server.py --host %s\n"
+                "  推荐：LEARNING_SYSTEM_PASSWORD=至少8位的口令 python server.py --host %s\n"
                 "  或加 --password 参数；如果确认是可信内网且不需要口令，请显式加 --allow-anonymous。" % (args.host, args.host),
                 file=sys.stderr,
             )
@@ -446,7 +446,7 @@ def main(argv: list[str] | None = None) -> int:
     httpd = GrowthServer((args.host, args.port), Handler, password=password, allow_anonymous=args.allow_anonymous)
     display_host = "127.0.0.1" if args.host in ("0.0.0.0", "::") else args.host
     print("=" * 60)
-    print("  成长引擎 Growth Engine v" + __version__)
+    print("  学习系统 Learning System v" + __version__)
     print(f"  地址: http://{display_host}:{args.port}")
     print(f"  数据: {paths.DB_PATH}（schema v{db.schema_version()}）")
     print(f"  学科包: {', '.join(service.get_packs().keys()) or '（空）'}")

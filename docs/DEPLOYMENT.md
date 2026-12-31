@@ -1,6 +1,6 @@
 # 部署指南
 
-成长引擎的定位是**单教师 / 单机本地工具**：数据是一个 SQLite 文件，默认只允许本机访问。下面按场景给出部署方式。
+学习系统的定位是**单教师 / 单机本地工具**：数据是一个 SQLite 文件，默认只允许本机访问。下面按场景给出部署方式。
 
 ## 1. 本机运行（推荐）
 
@@ -17,7 +17,7 @@ python server.py
 | --- | --- | --- |
 | `--host` | `127.0.0.1` | 监听地址；非本机地址必须配访问口令 |
 | `--port` | `8787` | 端口 |
-| `--password` | 空 | 访问口令（建议用环境变量 `GROWTH_ENGINE_PASSWORD`，避免出现在命令历史里） |
+| `--password` | 空 | 访问口令（建议用环境变量 `LEARNING_SYSTEM_PASSWORD`，避免出现在命令历史里） |
 | `--allow-anonymous` | 关 | 显式允许非本机地址免口令访问（仅限完全可信的内网） |
 | `--no-seed` | 关 | 空库启动，不创建示例班级与示例练习记录 |
 | `--data-dir` | 项目 `data/` 或系统用户数据目录 | 数据目录 |
@@ -29,11 +29,11 @@ Windows 可双击 `启动.bat`；Linux / macOS 用 `./start.sh`。
 
 ```bash
 # Linux / macOS
-export GROWTH_ENGINE_PASSWORD='换成你自己的至少8位口令'
+export LEARNING_SYSTEM_PASSWORD='换成你自己的至少8位口令'
 python server.py --host 0.0.0.0 --port 8787
 
 # Windows PowerShell
-$env:GROWTH_ENGINE_PASSWORD='换成你自己的至少8位口令'
+$env:LEARNING_SYSTEM_PASSWORD='换成你自己的至少8位口令'
 python server.py --host 0.0.0.0 --port 8787
 ```
 
@@ -49,20 +49,20 @@ python server.py --host 0.0.0.0 --port 8787
 镜像默认以非 root 用户运行，数据卷为 `/data`，并内置 `HEALTHCHECK`（探活 `/api/health`）。
 
 ```bash
-docker build -t growth-engine .
+docker build -t learning-system .
 
-docker run -d --name growth-engine \
+docker run -d --name learning-system \
   --restart unless-stopped \
   -p 127.0.0.1:8787:8787 \
-  -e GROWTH_ENGINE_PASSWORD='换成你自己的至少8位口令' \
-  -v growth-engine-data:/data \
-  growth-engine
+  -e LEARNING_SYSTEM_PASSWORD='换成你自己的至少8位口令' \
+  -v learning-system-data:/data \
+  learning-system
 ```
 
 - 只映射到 `127.0.0.1` 时，通过本机浏览器或 SSH 隧道访问最安全；要让局域网访问把 `127.0.0.1:` 改成 `0.0.0.0:`，并确认口令足够强。
-- 升级：`docker build -t growth-engine .` 后重新创建容器，数据在命名卷 `growth-engine-data` 里不会丢。
-- 容器没设 `GROWTH_ENGINE_PASSWORD` 会启动失败并在日志里提示，这是有意设计的安全闸门。
-- 备份卷：`docker run --rm -v growth-engine-data:/data -v "$PWD:/backup" alpine tar czf /backup/growth-engine-data.tgz -C /data .`
+- 升级：`docker build -t learning-system .` 后重新创建容器，数据在命名卷 `learning-system-data` 里不会丢。
+- 容器没设 `LEARNING_SYSTEM_PASSWORD` 会启动失败并在日志里提示，这是有意设计的安全闸门。
+- 备份卷：`docker run --rm -v learning-system-data:/data -v "$PWD:/backup" alpine tar czf /backup/learning-system-data.tgz -C /data .`
 
 ## 4. HTTPS 反向代理（公网/校园网）
 
@@ -100,24 +100,24 @@ server {
 
 部署前请确认：
 
-1. `GROWTH_ENGINE_PASSWORD` 足够强（建议 12 位以上随机串）；
+1. `LEARNING_SYSTEM_PASSWORD` 足够强（建议 12 位以上随机串）；
 2. 代理层保留 `Host` 头，否则所有 POST 会因 Origin 校验失败返回 403；
 3. 若多人共用同一口令不合适，请不要公开部署——多用户版本尚未实现。
 
 ## 5. 作为系统服务运行（systemd 示例）
 
 ```ini
-# /etc/systemd/system/growth-engine.service
+# /etc/systemd/system/learning-system.service
 [Unit]
-Description=Growth Engine
+Description=Learning System
 After=network.target
 
 [Service]
 Type=simple
-WorkingDirectory=/opt/growth-engine
-Environment=GROWTH_ENGINE_PASSWORD=换成强口令
-Environment=GROWTH_ENGINE_DATA=/var/lib/growth-engine
-ExecStart=/usr/bin/python3 /opt/growth-engine/server.py --host 127.0.0.1 --port 8787
+WorkingDirectory=/opt/learning-system
+Environment=LEARNING_SYSTEM_PASSWORD=换成强口令
+Environment=LEARNING_SYSTEM_DATA=/var/lib/learning-system
+ExecStart=/usr/bin/python3 /opt/learning-system/server.py --host 127.0.0.1 --port 8787
 Restart=on-failure
 User=growth
 
@@ -127,7 +127,7 @@ WantedBy=multi-user.target
 
 ```bash
 sudo systemctl daemon-reload
-sudo systemctl enable --now growth-engine
+sudo systemctl enable --now learning-system
 ```
 
 ## 6. 备份与恢复
@@ -142,9 +142,9 @@ sudo systemctl enable --now growth-engine
 
 ```bash
 # 方式 1：停服务后复制 data/ 整个目录
-systemctl stop growth-engine
+systemctl stop learning-system
 cp -a data data.backup-$(date +%F)
-systemctl start growth-engine
+systemctl start learning-system
 
 # 方式 2：在线热备份（需要 sqlite3 命令行）
 sqlite3 data/growth.db ".backup 'growth-backup.db'"
@@ -154,8 +154,8 @@ sqlite3 data/growth.db ".backup 'growth-backup.db'"
 
 ## 7. 常见部署问题
 
-- **启动报「绑定到非本机地址必须设置访问口令」**：按提示设置 `GROWTH_ENGINE_PASSWORD`，或加 `--password`；仅完全可信内网才考虑 `--allow-anonymous`。
+- **启动报「绑定到非本机地址必须设置访问口令」**：按提示设置 `LEARNING_SYSTEM_PASSWORD`，或加 `--password`；仅完全可信内网才考虑 `--allow-anonymous`。
 - **页面打开但点按钮提示 CSRF 校验失败**：反向代理没有转发 `Host` 头，或者浏览器缓存了旧页面。先强制刷新；再检查代理配置里的 `proxy_set_header Host $host`。
 - **登录后马上又回登录页**：确认是 HTTP 访问但代理传了 `X-Forwarded-Proto: https`（导致 Secure Cookie 发不出去），或者浏览器禁用了 Cookie。
-- **Docker 容器一直重启**：`docker logs growth-engine` 看是否是没设口令或数据卷权限问题。
+- **Docker 容器一直重启**：`docker logs learning-system` 看是否是没设口令或数据卷权限问题。
 - **端口被占用**：`python server.py --port 9000`，或找到占用 8787 的进程结束它。

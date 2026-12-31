@@ -1,10 +1,10 @@
-# Growth Engine
+# Learning System
 
-**A local-first learning & teaching engine: one knowledge base, one mastery model, two perspectives — learner and teacher.**
+**A local-first learning system: one knowledge base, one mastery model, two perspectives — learner and teacher.**
 
 Same subject pack, two views. In the **Learner** view you see where you stand on each knowledge point and what to practice next; in the **Teacher** view you see the class distribution, who is weak, and generate a printable paper in one click. No accounts required on localhost, no cloud, no internet, zero third-party dependencies — `python server.py` is enough.
 
-> Current version **v0.3.0**: everything from v0.2 plus the open-source readiness work — access password gate for non-local binding, CSRF/Origin protection, security headers, SQLite schema migrations, `--no-seed`, JSON export/import, `pip` packaging, Docker (non-root + healthcheck), CI for Python 3.10–3.13, issue/PR templates and docs. The UI and data format stay compatible with v0.2.
+> Current version **v0.3.1**: renamed to **Learning System** (repository `learning-system`). Everything from v0.3.0 remains — access password gate for non-local binding, CSRF/Origin protection, security headers, SQLite schema migrations, `--no-seed`, JSON export/import, `pip` packaging, Docker (non-root + healthcheck), CI for Python 3.10–3.13, issue/PR templates and docs. The `learning-system` command and `LEARNING_SYSTEM_*` env vars are new; the old `growth-engine` command and `GROWTH_ENGINE_*` env vars remain as compatible aliases, and the JSON backup format is unchanged.
 
 ## Quick start
 
@@ -23,7 +23,7 @@ python server.py
 ### LAN / remote access (password required)
 
 ```bash
-export GROWTH_ENGINE_PASSWORD='at-least-8-chars'
+export LEARNING_SYSTEM_PASSWORD='at-least-8-chars'
 python server.py --host 0.0.0.0 --port 8787
 ```
 
@@ -33,16 +33,16 @@ Binding to a non-loopback address **requires** an access password. Login uses an
 
 ```bash
 pip install .
-growth-engine            # same as python server.py
+learning-system            # same as python server.py
 ```
 
 ### Docker
 
 ```bash
-docker build -t growth-engine .
-docker run -d --name growth-engine -p 127.0.0.1:8787:8787 \
-  -e GROWTH_ENGINE_PASSWORD='change-me-please' \
-  -v growth-engine-data:/data growth-engine
+docker build -t learning-system .
+docker run -d --name learning-system -p 127.0.0.1:8787:8787 \
+  -e LEARNING_SYSTEM_PASSWORD='change-me-please' \
+  -v learning-system-data:/data learning-system
 ```
 
 ## Features

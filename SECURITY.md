@@ -17,12 +17,12 @@
 - 复现步骤或概念验证（请使用虚构数据）；
 - 可能的影响与建议的修复方式（如有）。
 
-维护者会在 3 个工作日内确认收到，并在确认后协调修复与披露时间。仓库地址：https://github.com/wadddddddddddd/growth-engine 。
+维护者会在 3 个工作日内确认收到，并在确认后协调修复与披露时间。仓库地址：https://github.com/wadddddddddddd/learning-system 。
 
 ## 安全设计说明
 
 - **默认只监听 `127.0.0.1`**，本机访问免登录。
-- **绑定非本机地址（如 `--host 0.0.0.0`）必须设置访问口令**（`GROWTH_ENGINE_PASSWORD` 或 `--password`，至少 8 位）；如果确实需要匿名开放，必须显式传 `--allow-anonymous`，风险自负。
+- **绑定非本机地址（如 `--host 0.0.0.0`）必须设置访问口令**（`LEARNING_SYSTEM_PASSWORD` 或 `--password`，至少 8 位）；如果确实需要匿名开放，必须显式传 `--allow-anonymous`，风险自负。
 - 登录会话保存在进程内存，Cookie 为 `HttpOnly; SameSite=Strict`，24 小时过期；重启服务后所有会话失效。反向代理 HTTPS 时请传 `X-Forwarded-Proto: https`，Cookie 会自动加 `Secure`。
 - 所有 `POST` 请求校验 CSRF 双提交 Cookie（`ge_csrf` + `X-CSRF-Token`）和 `Origin`/`Referer` 与 `Host` 的一致性；请求体上限 4 MB。
 - 统一响应安全头：`Content-Security-Policy`、`X-Frame-Options: DENY`、`X-Content-Type-Options: nosniff`、`Referrer-Policy: no-referrer`、`Permissions-Policy`。

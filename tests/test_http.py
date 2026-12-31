@@ -94,7 +94,7 @@ class HttpTest(unittest.TestCase):
 
         status, headers, raw = self.client.request("GET", "/")
         self.assertEqual(status, 200)
-        self.assertIn(b"Growth Engine", raw)
+        self.assertIn(b"Learning System", raw)
         self.assertIn("text/html", headers.get("Content-Type", ""))
 
     def test_static_path_traversal_blocked(self):

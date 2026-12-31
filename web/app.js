@@ -1,4 +1,4 @@
-/* 成长引擎 Growth Engine —— 纯原生 JS，无构建步骤（v0.2） */
+/* 学习系统 Learning System —— 纯原生 JS，无构建步骤（v0.2） */
 (function () {
   'use strict';
 
@@ -183,7 +183,7 @@
 
     el.innerHTML = '<div class="topbar-inner">' +
       '<div class="brand"><div class="brand-mark">' + SPROUT_SVG + '</div>' +
-      '<div><div class="brand-name">成长引擎</div><div class="brand-sub">Growth Engine</div></div></div>' +
+      '<div><div class="brand-name">学习系统</div><div class="brand-sub">Learning System</div></div></div>' +
       '<div class="view-switch" role="tablist" aria-label="视角切换">' +
       '<button data-view="learner" class="' + (state.view === 'learner' ? 'active' : '') + '">学习</button>' +
       '<button data-view="teacher" class="' + (state.view === 'teacher' ? 'active' : '') + '">教学</button>' +
@@ -719,7 +719,7 @@
         var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         var a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = 'growth-engine-' + state.packId + '-' + new Date().toISOString().slice(0, 10) + '.json';
+        a.download = 'learning-system-' + state.packId + '-' + new Date().toISOString().slice(0, 10) + '.json';
         document.body.appendChild(a); a.click(); document.body.removeChild(a);
         setTimeout(function () { URL.revokeObjectURL(a.href); }, 3000);
         toast('已导出 JSON 备份');
@@ -1476,11 +1476,11 @@
     var drawer = $('#drawer'); if (drawer) { drawer.hidden = true; drawer.innerHTML = ''; }
     $('#topbar').innerHTML = '<div class="topbar-inner">' +
       '<div class="brand"><div class="brand-mark">' + SPROUT_SVG + '</div>' +
-      '<div><div class="brand-name">成长引擎</div><div class="brand-sub">Growth Engine</div></div></div></div>';
+      '<div><div class="brand-name">学习系统</div><div class="brand-sub">Learning System</div></div></div></div>';
     $('#main').innerHTML = '<div class="login-wrap"><div class="login-card">' +
       '<div class="login-mark">' + SPROUT_SVG + '</div>' +
       '<h1>需要访问口令</h1>' +
-      '<p class="login-hint">这个成长引擎开启了访问保护。请输入部署时设置的访问口令（不是系统账号密码）。</p>' +
+      '<p class="login-hint">这个学习系统开启了访问保护。请输入部署时设置的访问口令（不是系统账号密码）。</p>' +
       '<div class="field"><label for="loginPassword">访问口令</label>' +
       '<input id="loginPassword" type="password" autocomplete="current-password" placeholder="输入访问口令"></div>' +
       '<button class="btn btn-primary login-btn" data-action="login">进入</button>' +
