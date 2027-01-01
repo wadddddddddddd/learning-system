@@ -12,7 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import server  # noqa: E402
-from engine import db, paths, seed, service, thesis  # noqa: E402
+from engine import db, paths, seed, service, teaching  # noqa: E402
 
 
 def _make_xlsx(path: Path, rows: list[list[str]], sheet_name: str = "Sheet1") -> None:
@@ -66,7 +66,7 @@ def _make_xlsx(path: Path, rows: list[list[str]], sheet_name: str = "Sheet1") ->
         z.writestr("xl/worksheets/sheet1.xml", sheet_xml)
 
 
-class ThesisFixtureTest(unittest.TestCase):
+class TeachingFixtureTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
@@ -155,19 +155,19 @@ class ThesisFixtureTest(unittest.TestCase):
         final_dir = cdir / "_期末综合卷_20261217"
         final_dir.mkdir(parents=True)
         (final_dir / "教师专属卷_A4.pdf").write_bytes(b"%PDF-1.4 fixture")
-        cls.old_env = os.environ.get("LEARNING_SYSTEM_THESIS_ROOT")
-        os.environ["LEARNING_SYSTEM_THESIS_ROOT"] = str(root)
+        cls.old_env = os.environ.get("LEARNING_SYSTEM_TEACHING_ROOT")
+        os.environ["LEARNING_SYSTEM_TEACHING_ROOT"] = str(root)
 
     @classmethod
     def tearDownClass(cls):
         if cls.old_env is None:
-            os.environ.pop("LEARNING_SYSTEM_THESIS_ROOT", None)
+            os.environ.pop("LEARNING_SYSTEM_TEACHING_ROOT", None)
         else:
-            os.environ["LEARNING_SYSTEM_THESIS_ROOT"] = cls.old_env
+            os.environ["LEARNING_SYSTEM_TEACHING_ROOT"] = cls.old_env
         cls.tmp.cleanup()
 
     def test_overview_reads_four_libraries(self):
-        ov = thesis.overview()
+        ov = teaching.overview()
         self.assertTrue(ov["configured"])
         self.assertEqual([x["id"] for x in ov["libraries"]], ["questions", "reference", "knowledge", "archive"])
         libs = {x["id"]: x for x in ov["libraries"]}
@@ -181,17 +181,17 @@ class ThesisFixtureTest(unittest.TestCase):
         self.assertEqual(ov["class_info"]["exams"], 1)
 
     def test_library_browse_and_traversal_blocked(self):
-        data = thesis.list_library("questions", "")
+        data = teaching.list_library("questions", "")
         self.assertEqual(data["type"], "dir")
         names = [e["name"] for e in data["entries"]]
         self.assertIn("_总题库_20261130.xlsx", names)
-        with self.assertRaises(thesis.ThesisError):
-            thesis.list_library("questions", "../资料库")
-        with self.assertRaises(thesis.ThesisError):
-            thesis.resolve_file("questions", "../资料库/README.md")
+        with self.assertRaises(teaching.TeachingError):
+            teaching.list_library("questions", "../资料库")
+        with self.assertRaises(teaching.TeachingError):
+            teaching.resolve_file("questions", "../资料库/README.md")
 
     def test_scores_merge_students(self):
-        sc = thesis.scores()
+        sc = teaching.scores()
         self.assertEqual(len(sc["rows"]), 2)
         self.assertEqual(sc["rows"][0]["name"], "小甲")
         self.assertEqual(sc["rows"][0]["midterm"], 92)
@@ -199,16 +199,16 @@ class ThesisFixtureTest(unittest.TestCase):
         self.assertEqual([c["avg"] for c in sc["exam_cards"]], [75, 83.5, 57.5])
 
     def test_wrong_sheet_and_personalized_paper(self):
-        ws = thesis.wrong_sheet("S1")
+        ws = teaching.wrong_sheet("S1")
         self.assertEqual(ws["student"]["name"], "小甲")
         self.assertTrue(ws["questions"])
         self.assertEqual(ws["questions"][0]["answer_letter"] in ("A", "B", "C"), True)
-        listing = thesis.paper_list()
+        listing = teaching.paper_list()
         self.assertEqual(listing["student_count"], 2)
         self.assertEqual(len(listing["formal_artifacts"]), 1)
         self.assertEqual(listing["formal_artifacts"][0]["name"], "教师专属卷_A4.pdf")
-        p1 = thesis.make_paper("S1")
-        p2 = thesis.make_paper("S2")
+        p1 = teaching.make_paper("S1")
+        p2 = teaching.make_paper("S2")
         self.assertEqual(p1["total"], 4)
         self.assertEqual(len(p1["answer_key"]), 4)
         q1 = [q["kp"] for q in p1["questions"]]
@@ -218,25 +218,25 @@ class ThesisFixtureTest(unittest.TestCase):
         self.assertTrue(all(q["answer_letter"] == q["answer_text"][0] for q in p1["questions"]))
 
     def test_data_status_and_bad_student(self):
-        status = thesis.data_status()
+        status = teaching.data_status()
         self.assertTrue(status["configured"])
         self.assertTrue(all(x["exists"] for x in status["libraries"].values()))
-        with self.assertRaises(thesis.ThesisError):
-            thesis.make_paper("不存在")
+        with self.assertRaises(teaching.TeachingError):
+            teaching.make_paper("不存在")
 
 
-class ThesisHttpTest(unittest.TestCase):
+class TeachingHttpTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.root = Path(cls.tmp.name) / "教学资料"
-        # 复用上面的 fixture 构建方式：直接调用 ThesisFixtureTest 的类方法不方便，这里建最小目录
+        # 复用上面的 fixture 构建方式：直接调用 TeachingFixtureTest 的类方法不方便，这里建最小目录
         (cls.root / "英语教学总题库").mkdir(parents=True)
         (cls.root / "英语教学知识库").mkdir()
         (cls.root / "资料库").mkdir()
         (cls.root / "英语教学档案").mkdir()
-        cls.old_env = os.environ.get("LEARNING_SYSTEM_THESIS_ROOT")
-        os.environ["LEARNING_SYSTEM_THESIS_ROOT"] = str(cls.root)
+        cls.old_env = os.environ.get("LEARNING_SYSTEM_TEACHING_ROOT")
+        os.environ["LEARNING_SYSTEM_TEACHING_ROOT"] = str(cls.root)
         cls.old_db = paths.DB_PATH
         paths.DB_PATH = Path(cls.tmp.name) / "http.db"
         db.init_db()
@@ -253,9 +253,9 @@ class ThesisHttpTest(unittest.TestCase):
         cls.httpd.server_close()
         paths.DB_PATH = cls.old_db
         if cls.old_env is None:
-            os.environ.pop("LEARNING_SYSTEM_THESIS_ROOT", None)
+            os.environ.pop("LEARNING_SYSTEM_TEACHING_ROOT", None)
         else:
-            os.environ["LEARNING_SYSTEM_THESIS_ROOT"] = cls.old_env
+            os.environ["LEARNING_SYSTEM_TEACHING_ROOT"] = cls.old_env
         cls.tmp.cleanup()
 
     def _get(self, path):
@@ -266,28 +266,28 @@ class ThesisHttpTest(unittest.TestCase):
         except urllib.error.HTTPError as e:
             return e.code, e.read(), dict(e.headers)
 
-    def test_thesis_page_and_api(self):
-        code, raw, headers = self._get("/thesis.html")
+    def test_teaching_page_and_api(self):
+        code, raw, headers = self._get("/teaching.html")
         self.assertEqual(code, 200)
-        self.assertIn("论文实践", raw.decode("utf-8"))
-        code, raw, _ = self._get("/api/thesis/overview")
+        self.assertIn("教学中心", raw.decode("utf-8"))
+        code, raw, _ = self._get("/api/teaching/overview")
         self.assertEqual(code, 200)
         data = json.loads(raw.decode("utf-8"))
         self.assertIn("libraries", data)
         self.assertEqual(len(data["libraries"]), 4)
-        code, raw, _ = self._get("/api/thesis/scores")
+        code, raw, _ = self._get("/api/teaching/scores")
         self.assertEqual(code, 200)
         self.assertIn("rows", json.loads(raw.decode("utf-8")))
-        code, raw, _ = self._get("/api/thesis/file?library=questions&path=../../etc/passwd")
+        code, raw, _ = self._get("/api/teaching/file?library=questions&path=../../etc/passwd")
         self.assertEqual(code, 400)
 
-    def test_thesis_routes_require_auth_when_enabled(self):
+    def test_teaching_routes_require_auth_when_enabled(self):
         old_password = self.httpd.password
         old_auth = self.httpd.auth_enabled
         self.httpd.password = "secret123"
         self.httpd.auth_enabled = True
         try:
-            code, raw, _ = self._get("/api/thesis/overview")
+            code, raw, _ = self._get("/api/teaching/overview")
             self.assertEqual(code, 401)
             data = json.loads(raw.decode("utf-8"))
             self.assertTrue(data.get("auth_required"))

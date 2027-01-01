@@ -1,10 +1,10 @@
 # Learning System
 
-**A local-first learning and teaching system: one knowledge base, one mastery model, two perspectives — learner and teacher. The v0.4 thesis practice workbench connects local question bank, reference library, knowledge base and teaching archive, with score tracking, printable wrong-question sheets and personalized one-paper-per-student generation.**
+**A local-first learning and teaching system: one knowledge base, one mastery model, two perspectives — learner and teacher. The Teaching Center connects a local question bank, reference library, knowledge base and teaching archive with score tracking, printable wrong-question sheets and personalized one-paper-per-student generation; the Growth RPG turns the same data into a class character compendium.**
 
-Same subject pack, two views. In the **Learner** view you see where you stand on each knowledge point and what to practice next; in the **Teacher** view you see the class distribution, who is weak, and generate a printable paper in one click. The **Thesis Practice** page (`/thesis.html`) adds the four local teaching libraries, exam scores, wrong-question retry sheets and personalized paper generation. No accounts required on localhost, no cloud, no internet, zero third-party dependencies — `python server.py` is enough.
+Same subject pack, two views. In the **Learner** view you see where you stand on each knowledge point and what to practice next; in the **Teacher** view you see the class distribution, who is weak, and generate a printable paper in one click. The **Teaching Center** page (`/teaching.html`) adds the four local teaching libraries, exam scores, wrong-question retry sheets and personalized paper generation. The **Growth RPG** page (`/rpg.html`) turns the same data into a class character compendium with levels, XP bars, skill trees and dungeon progress. No accounts required on localhost, no cloud, no internet, zero third-party dependencies — `python server.py` is enough.
 
-> Current version **v0.4.0** (2027-01-01): adds the **Thesis Practice** page (`/thesis.html`) and local **teaching four-library bridge** — Question Bank, Reference Library, Knowledge Base and Teaching Archive are read-only connected; adds **score system** (monthly / midterm / diagnostic exam comparison), **printable wrong-question sheet**, and **personalized paper generation** (one paper per student, shuffled option order, per-student answer key). All v0.3.1 security, packaging, Docker and CI features remain.
+> Current version **v0.5.0** (2027-01-01): adds the **Growth RPG · Class Character Compendium** (`/rpg.html`) — reads the same four teaching libraries, personalized-question data and latest stage-exam battle report to render student levels / XP bars / five-dimension classes / knowledge skill trees / dungeon unlock chains / class mastery overview, and excludes statistical report files from the question-pool selection. All v0.4 **Teaching Center** features (`/teaching.html`: four libraries, score system, printable wrong-question sheet, personalized paper generation) and v0.3.1 security, packaging, Docker and CI features remain.
 
 ## Quick start
 
@@ -60,7 +60,7 @@ docker run -d --name learning-system -p 127.0.0.1:8787:8787 \
 | **Backup / restore** | Export the current pack's attempts + favorites as JSON; import replaces them (validated, transactional) |
 | **Class & roster** | Create classes bound to a pack; paste a roster (`01 张三` or plain names); duplicate names skipped |
 | **Papers & CSV** | Generate papers by KP, keep paper history, preview/print, export class CSV |
-| **Security & data** | Optional password gate, CSRF/Origin checks, CSP and security headers, 4 MB body limit, path traversal protection, schema migrations + WAL |
+| **Teaching Center** | Four local teaching libraries (read-only browser), score tracking, printable wrong-question sheets, personalized paper generation, reviewed exam archive |\n| **Growth RPG** | Class character compendium: levels / XP, five-dimension classes, knowledge skill tree, dungeon progress, class mastery overview, data-source health check |\n| **Security & data** | Optional password gate, CSRF/Origin checks, CSP and security headers, 4 MB body limit, path traversal protection, schema migrations + WAL |
 
 ## Screenshots
 
@@ -77,10 +77,10 @@ The UI uses the "kaleidoscope" design system: LXGW WenKai GB local font, asymmet
 
 ```text
 server.py              # stdlib HTTP server, auth/CSRF/security headers, API + static
-engine/                # paths, packs, mastery, growth, db (migrations), seed, service
+engine/                # paths, packs, mastery, growth, db (migrations), seed, service, teaching, rpg
 web/                   # plain HTML/CSS/JS front-end (no build step, strict CSP)
 packs/                 # demo-math, demo-english, _template
-tests/                 # unittest suite (mastery, service, v0.2, v0.3, HTTP) + e2e CDP script
+tests/                 # unittest suite (mastery, service, v0.2, v0.3, teaching, rpg, HTTP) + e2e CDP script
 docs/                  # DATA_FORMAT, MASTERY_RULES, DEPLOYMENT, FAQ, screenshots
 .github/               # CI workflow (3.10–3.13 + Docker smoke), issue/PR templates
 pyproject.toml / setup.py
@@ -102,7 +102,7 @@ start.sh / 启动.bat
 python -m unittest discover -s tests -v
 ```
 
-41 tests: mastery rules (7), base service (7), v0.2 features (12), v0.3 schema/backup (7), HTTP routes & auth (8). Browser smoke test (needs Node 22+ and Chrome):
+55 tests: mastery rules (7), base service (7), v0.2 features (12), v0.3 schema/backup (7), HTTP routes & auth (8), Teaching Center (7), Growth RPG (7). Browser smoke test (needs Node 22+ and Chrome):
 
 ```bash
 GE_URL=http://127.0.0.1:8790 node tests/e2e/cdp_smoke.mjs

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>成长 RPG · 班级角色图鉴</title>
+<link rel="stylesheet" href="/rpg.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d3556'/%3E%3Cpath d='M18 18h12v28H18zM34 18h12v12H34zM34 34h12v12H34z' fill='%23fdfbf7'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">RPG</div>
+      <div>
+        <h1>成长 RPG · 班级角色图鉴</h1>
+        <p id="subTitle">data-driven progression engine</p>
+      </div>
+    </div>
+    <div class="engine-bar">
+      <a class="rpg-link" href="/">← 返回学习系统</a>
+      <a class="rpg-link" href="/teaching.html">教学中心</a>
+      <span class="eng-pill clickable" data-sources="1" title="点一下：看数据源连接清单"><i class="dot" id="engDot"></i><b id="engText">正在连接…</b></span>
+      <span class="eng-time clickable" id="scanTime" data-sources="1" title="点一下：看数据源与刷新方式"></span>
+      <button class="btn" id="btnRefresh">重新扫描数据</button>
+    </div>
+  </header>
+
+  <div class="summary" id="summary"></div>
+
+  <div class="layout">
+    <aside class="sidebar panel">
+      <div class="side-head"><h2>冒险者名录</h2><span id="rostCount"></span></div>
+      <input class="search" id="search" placeholder="搜索姓名 / 学号…" autocomplete="off">
+      <div class="filters" id="filters"></div>
+      <div class="rost-list" id="rostList"></div>
+    </aside>
+    <main>
+      <div class="tabs" id="tabs">
+        <button class="tab-tabs on" data-tab="overview">班级总览</button>
+        <button class="tab-tabs" data-tab="panel">角色面板</button>
+        <button class="tab-tabs" data-tab="pipeline">数据管线 / 规则</button>
+      </div>
+      <div id="view"><div class="panel"><div class="empty-note">正在连接系统，读取本地教学数据…</div></div></div>
+    </main>
+  </div>
+</div>
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"></aside>
+<div class="toast" id="toast"></div>
+<div class="info-backdrop" id="infoBackdrop"></div>
+<div class="info-card" id="infoCard" role="dialog" aria-hidden="true"></div>
+<script src="/rpg.js"></script>
+</body>
+</html>

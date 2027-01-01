@@ -31,7 +31,7 @@ BASE_DIR = Path(__file__).resolve().parent
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
-from engine import __version__, db, paths, seed, service, thesis  # noqa: E402
+from engine import __version__, db, paths, rpg, seed, service, teaching  # noqa: E402
 
 MAX_BODY = int(paths.env("MAX_BODY", "4000000"))
 SESSION_TTL = 24 * 3600
@@ -294,8 +294,8 @@ class Handler(BaseHTTPRequestHandler):
             ctype += "; charset=utf-8"
         self._send(200, target.read_bytes(), ctype)
 
-    def _serve_thesis_file(self, lib_id: str, rel_path: str):
-        target = thesis.resolve_file(lib_id, rel_path)
+    def _serve_teaching_file(self, lib_id: str, rel_path: str):
+        target = teaching.resolve_file(lib_id, rel_path)
         size = target.stat().st_size
         if size > 80 * 1024 * 1024:
             return self._error(413, "文件超过 80MB，请直接在本地打开")
@@ -376,26 +376,30 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(service.list_papers(self._int(cid, "class_id") if cid else None))
             if route == "/api/paper":
                 return self._json(service.get_paper(self._int(q.get("id"), "id")))
-            # ---------- 论文实践：教学四库 / 成绩 / 错题单 / 千人千卷 ---------- #
-            if route == "/api/thesis/overview":
-                return self._json(thesis.overview())
-            if route == "/api/thesis/status":
-                return self._json(thesis.data_status())
-            if route == "/api/thesis/library":
-                return self._json(thesis.list_library(
+            # ---------- 教学中心：教学四库 / 成绩 / 错题单 / 千人千卷 ---------- #
+            if route == "/api/teaching/overview":
+                return self._json(teaching.overview())
+            if route == "/api/teaching/status":
+                return self._json(teaching.data_status())
+            if route == "/api/teaching/library":
+                return self._json(teaching.list_library(
                     q.get("library") or q.get("id") or "", q.get("path") or ""))
-            if route == "/api/thesis/file":
-                return self._serve_thesis_file(q.get("library") or "", q.get("path") or "")
-            if route == "/api/thesis/scores":
-                return self._json(thesis.scores())
-            if route == "/api/thesis/wrong-sheet":
-                return self._json(thesis.wrong_sheet(q.get("student_id") or ""))
-            if route == "/api/thesis/papers":
-                return self._json(thesis.paper_list())
-            if route == "/api/thesis/paper":
-                return self._json(thesis.make_paper(q.get("student_id") or ""))
+            if route == "/api/teaching/file":
+                return self._serve_teaching_file(q.get("library") or "", q.get("path") or "")
+            if route == "/api/teaching/scores":
+                return self._json(teaching.scores())
+            if route == "/api/teaching/wrong-sheet":
+                return self._json(teaching.wrong_sheet(q.get("student_id") or ""))
+            if route == "/api/teaching/papers":
+                return self._json(teaching.paper_list())
+            if route == "/api/teaching/paper":
+                return self._json(teaching.make_paper(q.get("student_id") or ""))
+            # ---------- 成长 RPG：班级角色状态 ---------- #
+            if route == "/api/rpg/state":
+                force = (q.get("refresh") or "") in ("1", "true", "yes")
+                return self._json(rpg.get_state(force=force))
             return self._error(404, "接口不存在")
-        except (service.ServiceError, thesis.ThesisError) as e:
+        except (service.ServiceError, teaching.TeachingError) as e:
             return self._error(400, str(e))
         except Exception:
             traceback.print_exc()

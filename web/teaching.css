@@ -1,53 +1,54 @@
-/* 论文实践页：教学四库 / 成绩 / 错题单 / 千人千卷 */
+/* 教学中心页：教学四库 / 成绩 / 错题单 / 千人千卷 */
 body { margin: 0; }
-.thesis-page { min-height: 100vh; background: var(--paper); }
+.teaching-page { min-height: 100vh; background: var(--paper); }
 
-.thesis-top {
+.teaching-top {
   position: sticky; top: 0; z-index: 20;
   background: var(--metal-silver);
   border-bottom: 1px solid var(--line-strong);
   box-shadow: var(--shadow-sm);
 }
-.thesis-top-inner {
+.teaching-top-inner {
   max-width: 1280px; margin: 0 auto; padding: 12px 24px;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
-.thesis-brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
-.thesis-brand-mark {
+.teaching-brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+.teaching-brand-mark {
   width: 40px; height: 40px; border-radius: 14px 6px 14px 6px;
   display: grid; place-items: center; font-size: 20px; font-weight: 700; color: var(--n-0);
   background: var(--navy); box-shadow: var(--sheen);
 }
-.thesis-brand strong { display: block; font-size: 18px; line-height: 1.2; letter-spacing: .04em; }
-.thesis-brand small { display: block; color: var(--ink-soft); font-size: 12px; margin-top: 2px; }
-.thesis-links a { color: var(--navy); text-decoration: none; font-size: 14px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
-.thesis-links a:hover { border-color: var(--navy); }
+.teaching-brand strong { display: block; font-size: 18px; line-height: 1.2; letter-spacing: .04em; }
+.teaching-brand small { display: block; color: var(--ink-soft); font-size: 12px; margin-top: 2px; }
+.teaching-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.teaching-links a { color: var(--navy); text-decoration: none; font-size: 14px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+.teaching-links a:hover { border-color: var(--navy); }
 
-.thesis-wrap { max-width: 1280px; margin: 0 auto; padding: 22px 24px 48px; }
-.thesis-hero {
+.teaching-wrap { max-width: 1280px; margin: 0 auto; padding: 22px 24px 48px; }
+.teaching-hero {
   background: linear-gradient(135deg, var(--navy) 0%, var(--c-blue-800) 55%, var(--c-teal-800) 100%);
   color: var(--n-0); border-radius: 26px 12px 26px 12px;
   padding: 26px 30px; box-shadow: var(--shadow); position: relative; overflow: hidden;
 }
-.thesis-hero::after {
+.teaching-hero::after {
   content: ""; position: absolute; right: -40px; top: -60px; width: 260px; height: 260px;
   border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.18), transparent 68%);
 }
-.thesis-hero h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: .02em; }
-.thesis-hero p { margin: 0; max-width: 820px; color: var(--c-blue-100); font-size: 14px; }
-.thesis-hero .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.thesis-hero .hero-chip { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); color: #fff; border-radius: 999px; padding: 4px 12px; font-size: 12px; }
+.teaching-hero h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: .02em; }
+.teaching-hero p { margin: 0; max-width: 820px; color: var(--c-blue-100); font-size: 14px; }
+.teaching-hero .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.teaching-hero .hero-chip { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); color: #fff; border-radius: 999px; padding: 4px 12px; font-size: 12px; }
 
-.thesis-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 16px; }
-.thesis-tabs button {
+.teaching-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 16px; }
+.teaching-tabs button {
   font-family: inherit; font-size: 15px; cursor: pointer;
   border: 1px solid var(--line); background: var(--surface); color: var(--ink);
   padding: 8px 16px; border-radius: 12px 6px 12px 6px; box-shadow: var(--shadow-sm);
 }
-.thesis-tabs button:hover { border-color: var(--c-blue-400); }
-.thesis-tabs button.active { background: var(--navy); color: var(--n-0); border-color: var(--navy); }
+.teaching-tabs button:hover { border-color: var(--c-blue-400); }
+.teaching-tabs button.active { background: var(--navy); color: var(--n-0); border-color: var(--navy); }
 
-.thesis-view { min-height: 260px; }
+.teaching-view { min-height: 260px; }
 .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; margin: 4px 0 14px; }
 .section-head h2 { margin: 0; font-size: 20px; }
 .section-head p { margin: 0; color: var(--ink-soft); font-size: 13px; }
@@ -152,7 +153,7 @@ body { margin: 0; }
 .artifact a:hover { text-decoration: underline; }
 .artifact small { color: var(--muted); flex-shrink: 0; }
 
-.thesis-foot { max-width: 1280px; margin: 0 auto; padding: 0 24px 26px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 12px; }
+.teaching-foot { max-width: 1280px; margin: 0 auto; padding: 0 24px 26px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 12px; }
 .setup-box { background: var(--c-amber-50); border: 1px solid var(--c-amber-200); border-radius: 14px; padding: 14px 16px; margin-top: 14px; font-size: 13px; }
 .setup-box pre { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow: auto; font-size: 12px; }
 .print-only-root { display: none; }
@@ -163,17 +164,17 @@ body { margin: 0; }
   .lib-side { flex-direction: row; flex-wrap: wrap; }
 }
 @media (max-width: 560px) {
-  .thesis-wrap { padding: 14px 12px 36px; }
-  .thesis-top-inner { padding: 10px 12px; }
-  .thesis-hero { padding: 20px 18px; }
-  .thesis-hero h1 { font-size: 23px; }
+  .teaching-wrap { padding: 14px 12px 36px; }
+  .teaching-top-inner { padding: 10px 12px; }
+  .teaching-hero { padding: 20px 18px; }
+  .teaching-hero h1 { font-size: 23px; }
   .lib-grid { grid-template-columns: 1fr; }
   .paper-sheet { padding: 16px 14px; }
 }
 
 @media print {
   body { background: #fff !important; }
-  .thesis-page { display: none !important; }
+  .teaching-page { display: none !important; }
   .print-only-root { display: block !important; }
   .print-only-root .paper-sheet { max-width: none; margin: 0; padding: 0; border: 0; box-shadow: none; font-size: 12pt; line-height: 1.65; }
   .print-only-root .paper-sheet h2 { font-size: 20pt; }

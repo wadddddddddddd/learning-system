@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "learning-system"
-version = "0.4.0"
+version = "0.5.0"
 description = "本地优先的学习系统：学习者和教学者共用一套知识库与掌握度规则"
 readme = "README.md"
 requires-python = ">=3.10"

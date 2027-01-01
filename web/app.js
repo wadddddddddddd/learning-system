@@ -187,7 +187,8 @@
       '<div class="view-switch" role="tablist" aria-label="视角切换">' +
       '<button data-view="learner" class="' + (state.view === 'learner' ? 'active' : '') + '">学习</button>' +
       '<button data-view="teacher" class="' + (state.view === 'teacher' ? 'active' : '') + '">教学</button>' +
-      '<a href="/thesis.html" class="view-switch-link" title="教学四库 · 成绩系统 · 错题单 · 千人千卷">论文实践</a>' +
+      '<a href="/teaching.html" class="view-switch-link" title="教学四库 · 成绩系统 · 错题单 · 千人千卷">教学中心</a>' +
+      '<a href="/rpg.html" class="view-switch-link" title="成长 RPG · 班级角色图鉴">成长RPG</a>' +
       '</div>' + ctx +
       (state.authEnabled ? '<button class="btn btn-ghost btn-sm logout-btn" data-action="logout" title="退出登录">退出</button>' : '') +
       '</div>';

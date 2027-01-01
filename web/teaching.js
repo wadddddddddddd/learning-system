@@ -1,4 +1,4 @@
-/* 论文实践页：教学四库 / 成绩系统 / 错题单 / 千人千卷出卷（纯原生 JS） */
+/* 教学中心页：教学四库 / 成绩系统 / 错题单 / 千人千卷出卷（纯原生 JS） */
 (function () {
   'use strict';
 
@@ -93,7 +93,7 @@
   }
 
   function loadOverview() {
-    apiGet('/api/thesis/overview').then(function (data) {
+    apiGet('/api/teaching/overview').then(function (data) {
       st.overview = data;
       renderAll();
       if (data.configured) {
@@ -125,7 +125,7 @@
     var ov = st.overview || { libraries: [] };
     var el = $('#hero');
     if (!ov.configured) {
-      el.innerHTML = '<h1>论文实践 · 教学四库与千人千卷</h1>' +
+      el.innerHTML = '<h1>教学中心 · 教学四库与千人千卷</h1>' +
         '<p>把总题库、资料库、知识库、教学档案库接到本地学习系统上，往上长成绩系统、错题单和千人千卷出卷。</p>' +
         '<div class="hero-chips"><span class="hero-chip">当前：未接入本地教学四库</span></div>';
       return;
@@ -142,8 +142,8 @@
       if (l.id === 'questions' && l.total) chips.push('总题库 ' + l.total + ' 题');
       if (l.id === 'knowledge' && l.rule_total) chips.push('知识库 ' + l.rule_total + ' 条规则');
     });
-    el.innerHTML = '<span class="eyebrow" style="color:#c8efe9;letter-spacing:.12em;font-size:12px">THESIS PRACTICE</span>' +
-      '<h1>论文实践 · 教学四库与千人千卷</h1>' +
+    el.innerHTML = '<span class="eyebrow" style="color:#c8efe9;letter-spacing:.12em;font-size:12px">TEACHING CENTER</span>' +
+      '<h1>教学中心 · 教学四库与千人千卷</h1>' +
       '<p>总题库出题、知识库定标、教学档案库记录成绩与错题；公开仓库只带代码与脱敏样例，真实学生数据只在本机。</p>' +
       '<div class="hero-chips">' + chips.map(function (c) { return '<span class="hero-chip">' + esc(c) + '</span>'; }).join('') + '</div>';
   }
@@ -185,9 +185,9 @@
       el.innerHTML = '<div class="section-head"><h2>教学四库</h2><p>四个库都在本机原目录里，不搬家、不改文件</p></div>' +
         '<div class="lib-grid">' + cards + '</div>' +
         '<div class="setup-box"><strong>还没有接入教学四库</strong>' +
-        '<p>在项目 <code>data/thesis.json</code> 写明教学资料根目录（里面应有 <code>英语教学总题库</code>、<code>资料库</code>、<code>英语教学知识库</code>、<code>英语教学档案</code> 四个文件夹）：</p>' +
+        '<p>在项目 <code>data/teaching.json</code> 写明教学资料根目录（里面应有 <code>英语教学总题库</code>、<code>资料库</code>、<code>英语教学知识库</code>、<code>英语教学档案</code> 四个文件夹）：</p>' +
         '<pre>{ "root": "D:/我的教学资料" }</pre>' +
-        '<p>也可以用环境变量 <code>LEARNING_SYSTEM_THESIS_ROOT</code> 指定，重启服务后生效。真实学生姓名和成绩只在本机读取，不写进仓库。</p></div>';
+        '<p>也可以用环境变量 <code>LEARNING_SYSTEM_TEACHING_ROOT</code> 指定，重启服务后生效。真实学生姓名和成绩只在本机读取，不写进仓库。</p></div>';
       return;
     }
     el.innerHTML = '<div class="section-head"><h2>教学四库</h2><p>点卡片切换库；目录只读浏览，PDF / 表格点开原文件</p></div>' +
@@ -237,7 +237,7 @@
       if (e.is_dir) {
         nameHtml = '<button data-lib-dir="' + esc(full) + '">📁 ' + esc(e.name) + '</button>';
       } else {
-        var href = '/api/thesis/file?library=' + encodeURIComponent(st.lib) + '&path=' + encodeURIComponent(full);
+        var href = '/api/teaching/file?library=' + encodeURIComponent(st.lib) + '&path=' + encodeURIComponent(full);
         nameHtml = '<a href="' + href + '" target="_blank" rel="noopener">' + esc(e.name) + '</a>';
       }
       return '<tr><td class="name-cell">' + nameHtml + '</td>' +
@@ -263,7 +263,7 @@
     st.libLoading = true;
     st.libData = null;
     if (st.tab === 'libraries') renderView();
-    apiGet('/api/thesis/library', { library: libId, path: st.libPath }).then(function (data) {
+    apiGet('/api/teaching/library', { library: libId, path: st.libPath }).then(function (data) {
       st.libData = data;
       st.libLoading = false;
       if (st.tab === 'libraries') renderView();
@@ -281,7 +281,7 @@
   function loadScores() {
     st.scoresLoading = true;
     if (st.tab === 'scores') renderView();
-    apiGet('/api/thesis/scores').then(function (data) {
+    apiGet('/api/teaching/scores').then(function (data) {
       st.scores = data;
       st.scoresLoading = false;
       if (st.tab === 'scores') renderView();
@@ -363,7 +363,7 @@
   function loadPapers() {
     st.papersLoading = true;
     st.papersError = null;
-    var p = apiGet('/api/thesis/papers').then(function (data) {
+    var p = apiGet('/api/teaching/papers').then(function (data) {
       st.papers = data;
       st.papersLoading = false;
       if (!st.currentStudent && data.items && data.items.length) st.currentStudent = data.items[0].student_id;
@@ -385,7 +385,7 @@
     st.wrong = null;
     st.wrongError = null;
     if (st.tab === 'wrong') renderView();
-    apiGet('/api/thesis/wrong-sheet', { student_id: studentId }).then(function (data) {
+    apiGet('/api/teaching/wrong-sheet', { student_id: studentId }).then(function (data) {
       st.wrong = data;
       st.wrongLoading = false;
       if (st.tab === 'wrong') renderView();
@@ -438,7 +438,7 @@
         '<div><span class="answer-line"></span></div></div>';
     }).join('');
     var files = (data.diagnosis_files || []).map(function (f) {
-      var href = '/api/thesis/file?library=archive&path=' + encodeURIComponent(f.path);
+      var href = '/api/teaching/file?library=archive&path=' + encodeURIComponent(f.path);
       return '<a href="' + href + '" target="_blank" rel="noopener">' + esc(f.name) + '</a>';
     }).join(' · ');
     return '<div class="paper-sheet">' +
@@ -477,7 +477,7 @@
         '<td><button class="btn-ghost" style="font-family:inherit;cursor:pointer;border-radius:8px;padding:4px 10px;font-size:12px" data-view-paper="' + esc(s.student_id) + '">查看该生卷</button></td></tr>';
     }).join('');
     var artifacts = (p.formal_artifacts || []).map(function (a) {
-      var href = '/api/thesis/file?library=archive&path=' + encodeURIComponent(a.path);
+      var href = '/api/teaching/file?library=archive&path=' + encodeURIComponent(a.path);
       return '<div class="artifact"><a href="' + href + '" target="_blank" rel="noopener" title="' + esc(a.name) + '">' + esc(a.name) + '</a>' +
         '<small>' + fmtSize(a.size) + '</small></div>';
     }).join('');
@@ -538,7 +538,7 @@
     st.paperLoading = true;
     st.paper = null;
     if (st.tab === 'papers') renderView();
-    apiGet('/api/thesis/paper', { student_id: studentId }).then(function (data) {
+    apiGet('/api/teaching/paper', { student_id: studentId }).then(function (data) {
       st.paper = data;
       st.paperLoading = false;
       if (st.tab === 'papers') {

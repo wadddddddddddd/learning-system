@@ -1,13 +1,13 @@
 """教学四库桥接层（只读）：总题库 / 资料库 / 知识库 / 教学档案库。
 
-四库目录默认从 ``data/thesis.json`` 读取::
+四库目录默认从 ``data/teaching.json`` 读取::
 
     {
       "root": "D:/我的教学资料",
       "class_dir": "D:/我的教学资料/英语教学档案/00_班级资料/五年级/五年级涡河西路1班"
     }
 
-也可以用环境变量 ``LEARNING_SYSTEM_THESIS_ROOT`` 覆盖根目录。
+也可以用环境变量 ``LEARNING_SYSTEM_TEACHING_ROOT`` 覆盖根目录。
 真实学生姓名、成绩只在本机读取，不会写回仓库或上传。
 """
 
@@ -63,16 +63,16 @@ _CACHE: dict = {}
 _TTL_CACHE: dict = {}
 
 
-class ThesisError(Exception):
-    """教学四库 / 论文实践接口的可读错误。"""
+class TeachingError(Exception):
+    """教学四库 / 教学中心接口的可读错误。"""
 
 
 # --------------------------------------------------------------------------- #
 # 配置与路径
 # --------------------------------------------------------------------------- #
 def _config() -> dict:
-    cfg_path = paths.env("THESIS_CONFIG")
-    candidate = Path(cfg_path) if cfg_path else Path(paths.DATA_DIR) / "thesis.json"
+    cfg_path = paths.env("TEACHING_CONFIG")
+    candidate = Path(cfg_path) if cfg_path else Path(paths.DATA_DIR) / "teaching.json"
     try:
         if candidate.is_file():
             data = json.loads(candidate.read_text(encoding="utf-8"))
@@ -86,7 +86,7 @@ def _config() -> dict:
 def _root() -> Path | None:
     cfg = _config()
     candidates = [
-        paths.env("THESIS_ROOT"),
+        paths.env("TEACHING_ROOT"),
         cfg.get("root"),
         str(Path.home() / "纳戒"),
         "C:/纳戒",
@@ -209,7 +209,7 @@ def _xlsx_rows(path: Path, sheet_name: str | None = None) -> list[dict]:
             matches = [part for name, part in sheets if name == sheet_name]
             chosen = matches[0] if matches else None
         if not chosen:
-            raise ThesisError(f"工作簿里没有工作表：{sheet_name}")
+            raise TeachingError(f"工作簿里没有工作表：{sheet_name}")
 
         shared: list[str] = []
         if "xl/sharedStrings.xml" in zf.namelist():
@@ -305,7 +305,7 @@ def _question_stats() -> dict:
             total = len(data)
             kp_count = len({r.get("A", "").strip() for r in data if r.get("A", "").strip()})
             sheet_count = len(list(base.glob("*.xlsx")))
-        except (OSError, zipfile.BadZipFile, ET.ParseError, ThesisError):
+        except (OSError, zipfile.BadZipFile, ET.ParseError, TeachingError):
             total = 0
     # 自动组卷题池（千人千卷脚本使用的 JSON 题池）
     pool_total = 0
@@ -443,7 +443,7 @@ def _load_scores_table() -> dict:
         return {}
     try:
         rows = _xlsx_rows(path)
-    except (OSError, zipfile.BadZipFile, ET.ParseError, ThesisError):
+    except (OSError, zipfile.BadZipFile, ET.ParseError, TeachingError):
         return {}
     if not rows:
         return {}
@@ -575,7 +575,7 @@ def overview() -> dict:
 def library_meta(lib_id: str) -> dict:
     meta = _LIB_BY_ID.get(lib_id)
     if not meta:
-        raise ThesisError("未知的资料库")
+        raise TeachingError("未知的资料库")
     return meta
 
 
@@ -583,18 +583,18 @@ def list_library(lib_id: str, rel_path: str = "") -> dict:
     meta = library_meta(lib_id)
     root = _library_dir(lib_id)
     if not root or not root.is_dir():
-        raise ThesisError(f"{meta['name']} 尚未接入本地目录")
+        raise TeachingError(f"{meta['name']} 尚未接入本地目录")
     clean = (rel_path or "").replace("\\", "/").strip("/")
     if any(part == ".." for part in clean.split("/") if part):
-        raise ThesisError("路径不合法")
+        raise TeachingError("路径不合法")
     root_resolved = root.resolve()
     target = (root_resolved / clean).resolve() if clean else root_resolved
     try:
         target.relative_to(root_resolved)
     except ValueError:
-        raise ThesisError("路径不在该资料库内")
+        raise TeachingError("路径不在该资料库内")
     if not target.exists():
-        raise ThesisError("目录或文件不存在")
+        raise TeachingError("目录或文件不存在")
     if target.is_file():
         rel = target.relative_to(root_resolved).as_posix()
         return {
@@ -608,7 +608,7 @@ def list_library(lib_id: str, rel_path: str = "") -> dict:
     try:
         items = list(target.iterdir())
     except OSError as exc:
-        raise ThesisError(f"无法读取目录：{exc}")
+        raise TeachingError(f"无法读取目录：{exc}")
     for p in sorted(items, key=lambda x: (not x.is_dir(), x.name.lower())):
         if p.name.startswith(".") or p.name in ("node_modules", "__pycache__"):
             continue
@@ -639,18 +639,18 @@ def resolve_file(lib_id: str, rel_path: str) -> Path:
     meta = library_meta(lib_id)
     root = _library_dir(lib_id)
     if not root or not root.is_dir():
-        raise ThesisError(f"{meta['name']} 尚未接入本地目录")
+        raise TeachingError(f"{meta['name']} 尚未接入本地目录")
     clean = (rel_path or "").replace("\\", "/").strip("/")
     if not clean or any(part == ".." for part in clean.split("/")):
-        raise ThesisError("路径不合法")
+        raise TeachingError("路径不合法")
     root_resolved = root.resolve()
     target = (root_resolved / clean).resolve()
     try:
         target.relative_to(root_resolved)
     except ValueError:
-        raise ThesisError("路径不在该资料库内")
+        raise TeachingError("路径不在该资料库内")
     if not target.is_file():
-        raise ThesisError("文件不存在")
+        raise TeachingError("文件不存在")
     return target
 
 
@@ -770,21 +770,34 @@ def scores() -> dict:
 # --------------------------------------------------------------------------- #
 # 题池、错题单与千人千卷
 # --------------------------------------------------------------------------- #
+def _looks_like_pool(raw) -> bool:
+    if isinstance(raw, dict):
+        for items in raw.values():
+            if isinstance(items, list) and items and isinstance(items[0], dict) and ("qid" in items[0] or "stem" in items[0]):
+                return True
+    if isinstance(raw, list):
+        return bool(raw and isinstance(raw[0], dict) and ("qid" in raw[0] or "stem" in raw[0]))
+    return False
+
+
 def _pool_path() -> Path | None:
     archive = _library_dir("archive")
     if not archive:
         return None
     base = archive / "01_跨班资产" / "_千人千卷数据"
+    if not base.is_dir():
+        return None
     preferred = base / "题池_总题库自动_20261217.json"
-    if preferred.is_file():
+    if preferred.is_file() and _looks_like_pool(_read_json(preferred)):
         return preferred
-    if base.is_dir():
-        candidates = sorted(base.glob("*题池*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
-        if candidates:
-            return candidates[0]
-        candidates = sorted(base.glob("*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
-        if candidates:
-            return candidates[0]
+    # 兼容其他目录命名：按修改时间倒序找真正含题目的题池，跳过统计报告和空文件
+    for pattern in ("*题池*.json", "*.json"):
+        candidates = sorted(base.glob(pattern), key=lambda p: p.stat().st_mtime, reverse=True)
+        for candidate in candidates:
+            if "报告" in candidate.name or not candidate.is_file():
+                continue
+            if _looks_like_pool(_read_json(candidate)):
+                return candidate
     return None
 
 
@@ -869,7 +882,7 @@ def _pick_questions(student_id: str, weak: list[dict], count: int = 20) -> list[
     for q in pool:
         if q.get("kp"):
             pool_by_kp[str(q["kp"])].append(q)
-    rng = random.Random(f"learning-system|thesis|{student_id}")
+    rng = random.Random(f"learning-system|teaching|{student_id}")
     kp_order: list[str] = []
     for item in weak:
         kp = item.get("kp_id") or item.get("kp")
@@ -920,7 +933,7 @@ def wrong_sheet(student_id: str) -> dict:
     students = _summary_students()
     student = students.get(student_id)
     if not student:
-        raise ThesisError("找不到该学生")
+        raise TeachingError("找不到该学生")
     meta = _student_meta_map().get(student_id) or {}
     weak = _weak_list(student)
     pool = _load_pool().get("questions") or []
@@ -1047,7 +1060,7 @@ def make_paper(student_id: str) -> dict:
     students = _summary_students()
     student = students.get(student_id)
     if not student:
-        raise ThesisError("找不到该学生")
+        raise TeachingError("找不到该学生")
     meta = _student_meta_map().get(student_id) or {}
     weak = _weak_list(student)
     qs = _pick_questions(student_id, weak)
