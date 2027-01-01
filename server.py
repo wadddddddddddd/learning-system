@@ -25,13 +25,13 @@ from hmac import compare_digest
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, unquote, urlparse
+from urllib.parse import parse_qs, quote, unquote, urlparse
 
 BASE_DIR = Path(__file__).resolve().parent
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
-from engine import __version__, db, paths, seed, service  # noqa: E402
+from engine import __version__, db, paths, seed, service, thesis  # noqa: E402
 
 MAX_BODY = int(paths.env("MAX_BODY", "4000000"))
 SESSION_TTL = 24 * 3600
@@ -294,6 +294,37 @@ class Handler(BaseHTTPRequestHandler):
             ctype += "; charset=utf-8"
         self._send(200, target.read_bytes(), ctype)
 
+    def _serve_thesis_file(self, lib_id: str, rel_path: str):
+        target = thesis.resolve_file(lib_id, rel_path)
+        size = target.stat().st_size
+        if size > 80 * 1024 * 1024:
+            return self._error(413, "文件超过 80MB，请直接在本地打开")
+        suffix = target.suffix.lower()
+        ctype = mimetypes.guess_type(target.name)[0] or "application/octet-stream"
+        if suffix in (".md", ".txt", ".json", ".csv"):
+            ctype = "text/plain; charset=utf-8"
+        elif suffix == ".pdf":
+            ctype = "application/pdf"
+        inline = suffix in (".pdf", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".txt", ".md")
+        disp = "inline" if inline else "attachment"
+        self.send_response(200)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(size))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Connection", "close")
+        self.send_header("Content-Disposition", f"{disp}; filename*=UTF-8''{quote(target.name)}")
+        for key, value in SECURITY_HEADERS.items():
+            self.send_header(key, value)
+        self.end_headers()
+        self.close_connection = True
+        if self.command != "HEAD":
+            with open(target, "rb") as fh:
+                while True:
+                    chunk = fh.read(64 * 1024)
+                    if not chunk:
+                        break
+                    self.wfile.write(chunk)
+
     # ---------- GET ---------- #
     def do_GET(self):
         route = urlparse(self.path).path
@@ -345,8 +376,26 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(service.list_papers(self._int(cid, "class_id") if cid else None))
             if route == "/api/paper":
                 return self._json(service.get_paper(self._int(q.get("id"), "id")))
+            # ---------- 论文实践：教学四库 / 成绩 / 错题单 / 千人千卷 ---------- #
+            if route == "/api/thesis/overview":
+                return self._json(thesis.overview())
+            if route == "/api/thesis/status":
+                return self._json(thesis.data_status())
+            if route == "/api/thesis/library":
+                return self._json(thesis.list_library(
+                    q.get("library") or q.get("id") or "", q.get("path") or ""))
+            if route == "/api/thesis/file":
+                return self._serve_thesis_file(q.get("library") or "", q.get("path") or "")
+            if route == "/api/thesis/scores":
+                return self._json(thesis.scores())
+            if route == "/api/thesis/wrong-sheet":
+                return self._json(thesis.wrong_sheet(q.get("student_id") or ""))
+            if route == "/api/thesis/papers":
+                return self._json(thesis.paper_list())
+            if route == "/api/thesis/paper":
+                return self._json(thesis.make_paper(q.get("student_id") or ""))
             return self._error(404, "接口不存在")
-        except service.ServiceError as e:
+        except (service.ServiceError, thesis.ThesisError) as e:
             return self._error(400, str(e))
         except Exception:
             traceback.print_exc()

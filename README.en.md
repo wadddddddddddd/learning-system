@@ -1,10 +1,10 @@
 # Learning System
 
-**A local-first learning system: one knowledge base, one mastery model, two perspectives — learner and teacher.**
+**A local-first learning and teaching system: one knowledge base, one mastery model, two perspectives — learner and teacher. The v0.4 thesis practice workbench connects local question bank, reference library, knowledge base and teaching archive, with score tracking, printable wrong-question sheets and personalized one-paper-per-student generation.**
 
-Same subject pack, two views. In the **Learner** view you see where you stand on each knowledge point and what to practice next; in the **Teacher** view you see the class distribution, who is weak, and generate a printable paper in one click. No accounts required on localhost, no cloud, no internet, zero third-party dependencies — `python server.py` is enough.
+Same subject pack, two views. In the **Learner** view you see where you stand on each knowledge point and what to practice next; in the **Teacher** view you see the class distribution, who is weak, and generate a printable paper in one click. The **Thesis Practice** page (`/thesis.html`) adds the four local teaching libraries, exam scores, wrong-question retry sheets and personalized paper generation. No accounts required on localhost, no cloud, no internet, zero third-party dependencies — `python server.py` is enough.
 
-> Current version **v0.3.1**: renamed to **Learning System** (repository `learning-system`). Everything from v0.3.0 remains — access password gate for non-local binding, CSRF/Origin protection, security headers, SQLite schema migrations, `--no-seed`, JSON export/import, `pip` packaging, Docker (non-root + healthcheck), CI for Python 3.10–3.13, issue/PR templates and docs. The `learning-system` command and `LEARNING_SYSTEM_*` env vars are new; the old `growth-engine` command and `GROWTH_ENGINE_*` env vars remain as compatible aliases, and the JSON backup format is unchanged.
+> Current version **v0.4.0** (2027-01-01): adds the **Thesis Practice** page (`/thesis.html`) and local **teaching four-library bridge** — Question Bank, Reference Library, Knowledge Base and Teaching Archive are read-only connected; adds **score system** (monthly / midterm / diagnostic exam comparison), **printable wrong-question sheet**, and **personalized paper generation** (one paper per student, shuffled option order, per-student answer key). All v0.3.1 security, packaging, Docker and CI features remain.
 
 ## Quick start
 

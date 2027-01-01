@@ -2,6 +2,20 @@
 
 本项目的所有重要改动都会记录在这里。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [0.4.0] - 2027-01-01
+
+新增「论文实践」页与教学四库桥接层，让开源版真正服务「因材施教 · 千人千卷」的一线实践。
+
+### Added
+
+- **教学四库桥接**（`engine/thesis.py`）：只读接入本地 `英语教学总题库`、`资料库`、`英语教学知识库`、`英语教学档案` 四个目录；零第三方依赖解析 xlsx / json，统计题量、知识点、规则与班级信息；支持逐级目录浏览与原文件打开（路径穿越防护）。
+- **论文实践页**（`/thesis.html`）：顶栏新增「论文实践」入口；含教学四库、成绩系统、错题单、千人千卷出卷四个模块。
+- **成绩系统**：读取班级 `三场考试对比_月考_期中_诊断卷.xlsx` 合并入引擎统计，展示月考 / 期中 / 诊断卷均分、最高、最低、逐人成绩与班次变化、三档得分率、班级薄弱知识点排行。
+- **错题单**：按学生薄弱考点从自动题池抽 8 题生成可打印 A4 回炉单，附原有诊断单 PDF 链接。
+- **千人千卷出卷**：按学生薄弱考点一人一卷（默认 20 题）、逐人重排选项顺序、附逐人答案键；页面列出已审核的期末综合卷归档（教师卷 / 学生卷 / 答案键 / 印前审核记录）。
+- **配置方式**：`data/thesis.json`（已 gitignore）或 `LEARNING_SYSTEM_THESIS_ROOT`；真实学生姓名和成绩只在本地读取，不写入仓库。
+- **测试**：新增 `tests/test_thesis.py` 7 项，全部测试增至 48 项。
+
 ## [0.3.1] - 2026-12-31
 
 项目正式定名为「学习系统 / Learning System」，GitHub 仓库改为 `learning-system`。
@@ -50,6 +64,7 @@
 
 - 首个可用版本：本地优先的学习与教学引擎，学科包加载与校验、掌握度规则（最近 5 次加权、衰减 0.8、21 天待复习）、练习 / 组卷 / 学情总览、SQLite 单文件存储。
 
-[Unreleased]: https://github.com/wadddddddddddd/learning-system/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/wadddddddddddd/learning-system/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/wadddddddddddd/learning-system/releases/tag/v0.4.0
 [0.3.1]: https://github.com/wadddddddddddd/learning-system/releases/tag/v0.3.1
 [0.3.0]: https://github.com/wadddddddddddd/learning-system/releases/tag/v0.3.0
